@@ -1,0 +1,13 @@
+.DS_Store
+Thumbs.db
+*.log
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+node_modules/
+shots/
+_www/

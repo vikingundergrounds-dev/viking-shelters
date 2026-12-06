@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viking Shelters · Start Here</title>
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<style>html,body{margin:0;background:#0b0c0d}</style>
+</head>
+<body>
+<!-- Viking Shelters - Start Here intro + 3-step path + page styling (v1203, from v1117a: desktop questionnaire uses the full section width, centered at 1080px; First/Last and Email/Phone sit in two columns on desktop; hide idle 0-character counters).  Paste this entire file into the FIRST Code block (top of the Start Here Draft). Do not combine with the 3D builder Code block. The <style> below also styles this page's native questionnaire form, its heading text block and the Step 3 text block; every selector is scoped to this page's own block ids, and Code block CSS only loads on this one page. v1116d: See Step 3 prefers the Step 3 strip even if a section already has the id; file is pure ASCII so a paste cannot garble characters. Earlier v1116a: step anchors land on Step 2/3 headings, tighter phone form grid, newsletter popup guard. Earlier v1114h: no script changes at all inside the Squarespace editor (fixes the Edit-mode hang), and the form watcher is now safe: it ignores its own changes, only rewrites a count when the number changed, waits a moment between runs, and stops on its own. v1114g: phone-only line on the Step 1 (3D builder) card that these models work best on a desktop or laptop. v1114f: copy-before-send note on the two long boxes, live character counts on every typing field, no typing limits. -->
+<style>
+/* ---------- intro ---------- */
+#vs-start{max-width:920px;margin:0 auto;padding:8px 4px 8px;color:#eceef0;font:19px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-align:left;-webkit-font-smoothing:antialiased}
+#vs-start *{box-sizing:border-box}
+#vs-start h1,#vs-start h2,#vs-start p,#vs-start a{margin:0;padding:0;font-family:inherit;text-transform:none;letter-spacing:normal}
+#vs-start .vs-kicker{font-size:16px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#A7C4D6}
+#vs-start h1{font-family:Outfit,Poppins,Inter,ui-sans-serif,sans-serif;font-size:clamp(36px,6vw,52px);font-weight:800;line-height:1.12;margin:8px 0 14px;color:#fff}
+#vs-start .vs-lead{font-size:20px;line-height:1.55;color:#d5dade;margin:0 0 14px}
+#vs-start .vs-lead b{font-weight:800;color:#fff}
+#vs-start .vs-call{display:flex;flex-direction:column;gap:12px;margin:18px 0 28px;padding:18px;border:2px solid #4A5ECA;border-radius:16px;background:#131517;font-size:19px;font-weight:700;color:#eceef0}
+#vs-start .vs-call-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#vs-start .vs-call a{display:flex;align-items:center;justify-content:center;min-height:56px;padding:10px 14px;border-radius:14px;font-size:19px;font-weight:800;text-decoration:none;text-align:center}
+#vs-start .vs-call a.tel{background:#fff;color:#111}
+#vs-start .vs-call a.mail{background:#131517;color:#fff;border:2px solid #fff}
+#vs-start .vs-call a:focus-visible,#vs-start .vs-step:focus-visible{outline:4px solid #fff;outline-offset:3px}
+#vs-start .vs-steps-label{font-size:16px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#A7C4D6;margin:0 0 12px}
+#vs-start .vs-steps{list-style:none;display:grid;grid-template-columns:1fr;gap:14px;padding:0;margin:0}
+@media(min-width:800px){#vs-start .vs-steps{grid-template-columns:1fr 1fr 1fr}}
+#vs-start .vs-step{display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:100%;min-height:56px;padding:18px 18px 18px;border:2px solid rgba(255,255,255,.28);border-radius:16px;background:#131517;color:#fff;text-decoration:none;text-align:left;cursor:pointer;font:inherit}
+#vs-start .vs-step:hover{border-color:#4A5ECA}
+#vs-start .vs-step.first{border-color:#4A5ECA;background:#1a140e;box-shadow:0 6px 20px rgba(74,94,202,.28)}
+#vs-start .vs-row{display:flex;align-items:center;gap:12px}
+#vs-start .vs-n{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#4A5ECA;color:#ffffff;font-size:19px;font-weight:800;line-height:1;flex:0 0 40px}
+#vs-start .vs-of{font-size:16px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#A7C4D6}
+#vs-start .vs-step strong{display:block;font-size:22px;font-weight:800;line-height:1.25}
+#vs-start .vs-step span.d{display:block;font-size:18px;line-height:1.45;color:#d5dade}
+#vs-start .vs-go{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:6px;padding:10px 14px;border-radius:14px;border:2px solid #fff;background:#0b0c0d;color:#fff;font-size:19px;font-weight:800}
+#vs-start .vs-step.first .vs-go{border-color:transparent;background:#4A5ECA;color:#ffffff}
+#vs-start .vs-desk{display:none;margin:2px 0 0;font-size:17px;line-height:1.45;color:#A7C4D6;font-weight:700}
+#vs-start.is-touch .vs-desk{display:block}
+
+/* ---------- progress strip (added above Step 1, 2 and 3 by the script below) ---------- */
+.vsp{box-sizing:border-box;max-width:1180px;margin:0 auto;padding:22px 16px 18px;color:#eceef0;font:18px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-align:left}
+.vsp *{box-sizing:border-box}
+.vsp .vsp-of{display:block;margin:0 0 8px;font-size:16px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#A7C4D6}
+.vsp .vsp-bar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:0 0 10px}
+.vsp .vsp-bar i{display:block;height:8px;border-radius:8px;background:#33383d}
+.vsp .vsp-bar i.on{background:#4A5ECA}
+.vsp .vsp-t{display:block;margin:0;font-size:24px;font-weight:800;line-height:1.25;color:#fff}
+.vsp .vsp-skip{display:inline-flex;align-items:center;min-height:48px;margin-top:6px;padding:0 4px;font-size:18px;font-weight:700;color:#A7C4D6;text-decoration:underline;text-underline-offset:3px}
+.vsp .vsp-skip:focus-visible{outline:3px solid #A7C4D6;outline-offset:2px}
+.fe-block-3a706be426dcff4c6d7f .vsp,.fe-block-yui_3_17_2_1_1794652415089_2534 .vsp{padding:0 0 14px}
+
+/* ---------- one dark band from the intro through Step 3 (not the site footer) ---------- */
+section[data-section-id="6af839b6356f3f21a17470ed"] .section-background,
+section[data-section-id="6af83b874e481940c5c90174"] .section-background,
+section[data-section-id="6af83d81f1f33700447bb048"] .section-background,
+section[data-section-id="6af838b06b6c3a05a6ccd60e"] .section-background,
+section[data-section-id="6af83f3b8209e8222c5673bf"] .section-background{background:#0b0c0d!important}
+section[data-section-id="6af839b6356f3f21a17470ed"],section[data-section-id="6af83b874e481940c5c90174"],section[data-section-id="6af83d81f1f33700447bb048"],section[data-section-id="6af838b06b6c3a05a6ccd60e"],section[data-section-id="6af83f3b8209e8222c5673bf"]{background:#0b0c0d}
+
+/* ---------- tighter section spacing: collapse empty Fluid Engine rows and pad 24-20px ---------- */
+#page section[data-section-id="6af839b6356f3f21a17470ed"],
+#page section[data-section-id="6af83b874e481940c5c90174"],
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"],
+#page section[data-section-id="6af83f3b8209e8222c5673bf"]{align-items:flex-start!important;min-height:0!important}
+#page section[data-section-id="6af839b6356f3f21a17470ed"]>.content-wrapper,
+#page section[data-section-id="6af83b874e481940c5c90174"]>.content-wrapper,
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"]>.content-wrapper,
+#page section[data-section-id="6af83f3b8209e8222c5673bf"]>.content-wrapper{padding-top:12px!important;padding-bottom:12px!important;min-height:0!important;height:auto!important}
+@media(max-width:767px){
+#page section[data-section-id="6af839b6356f3f21a17470ed"]>.content-wrapper,
+#page section[data-section-id="6af83b874e481940c5c90174"]>.content-wrapper,
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"]>.content-wrapper,
+#page section[data-section-id="6af83f3b8209e8222c5673bf"]>.content-wrapper{padding-top:8px!important;padding-bottom:8px!important}
+}
+/* First section already has ~99px padding for the site header; keep a little room under it */
+#page section[data-section-id="6af839b6356f3f21a17470ed"]>.content-wrapper{padding-top:8px!important}
+@media(max-width:767px){#page section[data-section-id="6af839b6356f3f21a17470ed"]>.content-wrapper{padding-top:8px!important}}
+.vsp{padding-top:8px}
+/* Intro: desktop grid is 33 min-height rows but the code block only uses 1-22 */
+@media(min-width:768px){
+.fe-6af839b7d3eab85530b44abd{grid-template-rows:repeat(22,minmax(0,auto))!important}
+.fe-block-yui_3_17_2_1_1794652415089_1448{grid-area:1/2/23/26!important}
+/* Builder: drop empty rows 1-4 and the unused 17th row; keep one row between builder and summary */
+.fe-6af83b910076ee4754d89d16{grid-template-rows:repeat(13,minmax(0,auto))!important}
+.fe-block-yui_3_17_2_1_1794652415089_1735{grid-area:1/2/7/26!important}
+.fe-block-yui_3_17_2_1_1794652415089_2119{grid-area:8/2/14/26!important}
+/* Form: keep row placement, but let unused min-height rows collapse */
+.fe-6af838b06b6c3a05a6ccd60d{grid-template-rows:repeat(107,minmax(0,auto))!important}
+/* Step 3: drop empty rows 1-3 and 9-11 */
+.fe-6af83f4339f2d841bbb0598c{grid-template-rows:repeat(5,minmax(0,auto))!important}
+.fe-block-yui_3_17_2_1_1794652415089_2534{grid-area:1/2/6/16!important}
+}
+/* Mobile grids: don't force 24px empty rows */
+@media(max-width:767px){
+.fe-6af839b7d3eab85530b44abd{grid-template-rows:repeat(6,minmax(0,auto))!important}
+.fe-6af83b910076ee4754d89d16{grid-template-rows:repeat(12,minmax(0,auto))!important}
+.fe-6af838b06b6c3a05a6ccd60d{grid-template-rows:repeat(2,minmax(0,auto))!important}
+.fe-6af83f4339f2d841bbb0598c{grid-template-rows:repeat(2,minmax(0,auto))!important}
+}
+/* Empty spacer section between the builder and the form */
+#page section[data-section-id="6af83d81f1f33700447bb048"]{display:none!important}
+
+/* "Your 3D design so far" strip (design-summary embed): dark to match */
+#vs-sum .vs-box{background:#131517!important;border-color:rgba(74,94,202,.75)!important;flex-direction:column;align-items:stretch}
+#vs-sum .vs-k{color:#A7C4D6!important;font-size:15px!important}
+#vs-sum .vs-line{color:#fff!important;font-size:22px!important}
+#vs-sum .vs-note{color:#d5dade!important;font-size:18px!important}
+#vs-sum .vs-go{width:100%;min-height:56px!important;font-size:19px!important;white-space:normal!important;text-align:center}
+#vs-sum .vs-go:focus-visible{outline-color:#fff!important}
+
+/* ---------- Step 2 heading (native text block) ---------- */
+.fe-block-3a706be426dcff4c6d7f .sqs-html-content{color:#eceef0}
+.fe-block-3a706be426dcff4c6d7f h2{color:#fff!important;font-size:clamp(28px,5vw,38px)!important;line-height:1.2!important;margin:0 0 10px!important}
+.fe-block-3a706be426dcff4c6d7f p{color:#d5dade!important;font-size:19px!important;line-height:1.55!important;margin:0!important}
+@media screen and (max-width:767px){
+ /* phone layout had this heading BELOW the Send button; put it back above the form, like the computer layout */
+ .fe-block-3a706be426dcff4c6d7f{grid-area:1/2/2/10!important}
+ .fe-block-706e04b73328dafe97da{grid-area:2/2/3/10!important}
+ .fe-6af838b06b6c3a05a6ccd60d{grid-template-rows:repeat(2,minmax(0,auto))!important}
+}
+/* v1203: on desktop the Fluid Engine section is 24 columns, but the heading
+   was only columns 2-9 (grid-area 1/2/6/10) and the form only columns 2-10
+   (grid-area 7/2/108/11). That left a ~400px column on the left of a 1280-1920
+   screen. Span both blocks across all 24 content columns, collapse the tall
+   row track, and center a 1080px card. Do not change the phone grid above. */
+@media(min-width:768px){
+  .fe-6af838b06b6c3a05a6ccd60d{grid-template-rows:repeat(2,minmax(0,auto))!important}
+  .fe-block-3a706be426dcff4c6d7f{
+    grid-area:1/2/2/26!important;
+    justify-self:center;
+    width:100%;
+    max-width:1080px;
+    box-sizing:border-box
+  }
+  .fe-block-706e04b73328dafe97da{
+    grid-area:2/2/3/26!important;
+    justify-self:center;
+    width:100%;
+    max-width:1080px;
+    box-sizing:border-box;
+    padding:40px 44px 44px!important
+  }
+  /* First / Last already share a row; give them equal width and a real gap */
+  #page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item.name{
+    display:flex!important;
+    flex-wrap:nowrap!important;
+    align-items:flex-start!important;
+    gap:20px!important
+  }
+  #page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item.name .field{
+    flex:1 1 0!important;
+    width:auto!important;
+    max-width:none!important;
+    margin:0!important
+  }
+  /* Email + Phone on one row; every other question stays full width */
+  #page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .field-list{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:flex-start;
+    column-gap:20px
+  }
+  #page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .field-list>.form-item.name,
+  #page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .field-list>.form-item:not(.email):not(.phone){
+    flex:1 1 100%;
+    width:100%;
+    max-width:100%;
+    box-sizing:border-box
+  }
+  #page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .field-list>.form-item.email,
+  #page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .field-list>.form-item.phone{
+    flex:1 1 calc(50% - 10px);
+    width:calc(50% - 10px);
+    max-width:calc(50% - 10px);
+    box-sizing:border-box
+  }
+}
+/* Land step jumps on the heading / step strip, not in a gap above them */
+.vsp,#design,#questionnaire,#questionnaire-form,#we-contact-you{scroll-margin-top:110px}
+@media(min-width:768px){.vsp,#design,#questionnaire,#questionnaire-form,#we-contact-you{scroll-margin-top:120px}}
+/* Backup: hide Squarespace newsletter / promotional popups on this page only. Do not hide our own help popovers. */
+body .yui-popup-container-node,
+body .sqs-popup-overlay,
+body .sqs-slide-wrapper[data-slide-type="popup"]{display:none!important;visibility:hidden!important;pointer-events:none!important;opacity:0!important}
+
+/* ---------- the questionnaire form (native form block) ---------- */
+.fe-block-706e04b73328dafe97da{background:#131517;border:1px solid rgba(255,255,255,.14);border-radius:20px;box-shadow:0 18px 48px rgba(0,0,0,.45);padding:24px 18px 26px!important;overflow:visible}
+@media(min-width:768px){.fe-block-706e04b73328dafe97da{padding:32px 32px 34px!important}}
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-wrapper{--form-block-padding:0!important;padding:0!important}
+.fe-block-706e04b73328dafe97da,#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .react-form-contents{color:#eceef0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item{margin:0 0 26px!important;padding:0!important;border:0!important}
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item>.title,#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item>legend,#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item>legend .title,#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item .title span{display:block;color:#fff!important;font-size:20px!important;font-weight:700!important;line-height:1.35!important;letter-spacing:normal!important;text-transform:none!important;margin:0 0 10px!important;padding:0!important;opacity:1!important}
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item .title span{display:inline!important;margin:0!important}
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item legend{width:100%;float:none}
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .caption,#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .caption-text{color:#fff!important;font-size:18px!important;font-weight:600!important;line-height:1.35!important;margin:0 0 8px!important;opacity:1!important}
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .description,#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .description.required{display:inline!important;margin-left:8px!important;color:#A7C4D6!important;font-size:16px!important;font-weight:700!important;opacity:1!important}
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item input[type=text],#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item input[type=email],#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item input[type=tel],#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item input[type=number],#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item input[type=date],#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item input:not([type]),#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item select,#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item textarea{display:block!important;box-sizing:border-box!important;width:100%!important;min-height:56px!important;margin:0!important;padding:12px 16px!important;border:2px solid #9aa3ab!important;border-radius:12px!important;background:#fff!important;background-color:#fff!important;color:#111!important;-webkit-text-fill-color:#111;font-size:19px!important;line-height:1.4!important;font-family:inherit!important;opacity:1!important;box-shadow:none!important;-webkit-appearance:none;appearance:none}
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item textarea{min-height:150px!important;resize:vertical}
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item.select select{font-size:19px!important}
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item select{padding-right:52px!important;cursor:pointer}
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item select.show-placeholder{color:#555!important}
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .field.select svg{color:#111!important;stroke:#111!important;z-index:2}
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .field.select>div{position:relative}
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .field.select>div>div{position:absolute;right:16px;top:50%;transform:translateY(-50%);pointer-events:none;display:flex}
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item input::placeholder,#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item textarea::placeholder{color:#666!important;opacity:1}
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-input-effects{display:none!important}
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item input:focus,#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item select:focus,#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item textarea:focus{outline:4px solid #A7C4D6!important;outline-offset:2px!important;border-color:#4A5ECA!important}
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item [aria-invalid=true]{border-color:#ff6363!important}
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .field-error,.fe-block-706e04b73328dafe97da [class*=error]{color:#ffb4b4!important;font-size:17px!important;font-weight:700!important}
+/* name: First and Last on their own lines on phones */
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item.name .field{margin:0 0 14px!important}
+@media(max-width:600px){#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item.name{display:block!important}#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item.name .field{width:100%!important;max-width:none!important;flex:none!important;margin-right:0!important}}
+/* radio and checkbox choices: big tap rows with a visible box */
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item .option{margin:0 0 10px!important;padding:0!important}
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item .option label{position:relative!important;display:flex!important;align-items:center!important;gap:14px!important;width:100%!important;box-sizing:border-box!important;min-height:56px!important;margin:0!important;padding:12px 16px!important;border:2px solid #59616a!important;border-radius:12px!important;background:#1a1d20!important;color:#fff!important;font-size:19px!important;font-weight:600!important;line-height:1.4!important;cursor:pointer}
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item .option label span{color:#fff!important;font-size:19px!important;line-height:1.4!important;opacity:1!important}
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item .option label:has(input:checked){border-color:#A7C4D6!important;background:#2b1a0f!important;box-shadow:0 0 0 2px rgba(167,196,214,.35)}
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item .option label:has(input:focus-visible){outline:4px solid #A7C4D6;outline-offset:2px}
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item .option input[type=radio],#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item .option input[type=checkbox]{position:static!important;order:-1;display:block!important;flex:0 0 28px!important;width:28px!important;height:28px!important;margin:0!important;padding:0!important;opacity:1!important;clip:auto!important;clip-path:none!important;transform:none!important;accent-color:#4A5ECA;-webkit-appearance:auto!important;appearance:auto!important;cursor:pointer}
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item .option .radio-mark,#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item .option .radio-outline,#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item .option label::before,#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item .option label::after{display:none!important;content:none!important}
+/* file upload */
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item.file button,#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item.file [role=button],#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item.file label:not(.title){min-height:56px!important;font-size:18px!important;color:#fff!important;border-color:#9aa3ab!important}
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item.file *{color:#eceef0}
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item.file .file-upload label{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px;min-height:64px!important;padding:12px 16px!important;border:2px dashed #9aa3ab!important;border-radius:12px!important;background:#1a1d20!important;color:#fff!important;font-size:19px!important;font-weight:700!important;cursor:pointer}
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item.file .file-upload label span{font-size:19px!important;color:#fff!important}
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item.file .file-upload label:focus-within{outline:4px solid #A7C4D6;outline-offset:2px}
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-item.file svg{color:#A7C4D6;stroke:currentColor}
+/* Send button: big, full width */
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-button-wrapper{display:block!important;margin-top:8px!important;text-align:center!important}
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da button[type=submit]{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px;width:100%!important;min-height:64px!important;padding:14px 20px!important;border:0!important;border-radius:16px!important;background:#4A5ECA!important;color:#ffffff!important;font-size:22px!important;font-weight:800!important;letter-spacing:normal!important;text-transform:none!important;box-shadow:0 10px 28px rgba(74,94,202,.35)!important;cursor:pointer}
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da button[type=submit] *{color:#ffffff!important;font-size:22px!important;font-weight:800!important}
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da button[type=submit]:focus-visible{outline:4px solid #fff!important;outline-offset:3px!important}
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-submission-text,#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .form-submission-html,#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] .fe-block-706e04b73328dafe97da.fe-block-706e04b73328dafe97da .sqs-form-block-submission-html{color:#fff!important;font-size:20px!important;line-height:1.5!important}
+
+/* live character counts + copy-before-send note (no typing limits) */
+.fe-block-706e04b73328dafe97da .vs-char-count{display:none!important;margin:8px 0 0!important;padding:0;color:#c5ccd2!important;font-size:16px!important;font-weight:600!important;line-height:1.4!important;font-family:inherit!important;letter-spacing:normal!important;text-transform:none!important}
+.fe-block-706e04b73328dafe97da .vs-char-count.is-active{display:block!important}
+.fe-block-706e04b73328dafe97da .vs-char-count.is-empty,
+.fe-block-706e04b73328dafe97da .vs-char-count:empty{display:none!important}
+@media screen and (max-width:767px){
+  .fe-block-706e04b73328dafe97da .vs-char-count{display:none!important}
+}
+/* Hide a native Squarespace form character counter if one is turned on later */
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] #block-706e04b73328dafe97da .form-item .char-counter,
+#page section[data-section-id="6af838b06b6c3a05a6ccd60e"] #block-706e04b73328dafe97da .form-item [class*="char-count"]:not(.vs-char-count):not(.vs-ta-foot){display:none!important}
+.fe-block-706e04b73328dafe97da .vs-copy-note{margin:0!important;padding:0;color:#d5dade!important;font-size:17px!important;font-weight:600!important;line-height:1.45!important;font-family:inherit!important;letter-spacing:normal!important;text-transform:none!important;flex:1 1 220px}
+.fe-block-706e04b73328dafe97da .vs-ta-foot{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px 16px;margin:8px 0 0}
+.fe-block-706e04b73328dafe97da .vs-ta-foot .vs-char-count{margin:0!important;flex:0 0 auto;white-space:nowrap}
+.fe-block-706e04b73328dafe97da .vs-copy-note.is-long{color:#E6ECF5!important;background:rgba(74,94,202,.18);box-shadow:inset 3px 0 0 #A7C4D6;padding:8px 12px;border-radius:10px}
+/* ---------- Step 3 (native text block) ---------- */
+.fe-block-yui_3_17_2_1_1794652415089_2534 .sqs-html-content{box-sizing:border-box;padding:22px 18px!important;border:1px solid rgba(255,255,255,.14);border-radius:20px;background:#131517;color:#d5dade}
+.fe-block-yui_3_17_2_1_1794652415089_2534 .sqs-html-content p{color:#d5dade!important;font-size:19px!important;line-height:1.55!important;margin:0!important}
+.fe-block-yui_3_17_2_1_1794652415089_2534 .sqs-html-content p.vs3-h{color:#fff!important;font-size:26px!important;font-weight:800!important;line-height:1.25!important;margin:0 0 10px!important}
+.fe-block-yui_3_17_2_1_1794652415089_2534 .vs3-call{display:flex;align-items:center;justify-content:center;min-height:56px;margin-top:16px;padding:10px 16px;border-radius:14px;background:#fff;color:#111!important;font-size:19px;font-weight:800;text-decoration:none!important}
+.fe-block-yui_3_17_2_1_1794652415089_2534 .vs3-call:focus-visible{outline:4px solid #A7C4D6;outline-offset:3px}
+@media screen and (max-width:767px){.fe-block-yui_3_17_2_1_1794652415089_2534{grid-column:2/10!important}}
+/* ---------- one "?" help tip for the form ---------- */
+.vsp .vsp-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.vsq{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:6px 14px 6px 8px;border-radius:999px;border:2px solid #A7C4D6;background:#1a1d20;color:#fff;font:700 17px/1.2 Inter,ui-sans-serif,system-ui,sans-serif;cursor:pointer;text-transform:none;letter-spacing:normal}
+.vsq-i{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#4A5ECA;color:#ffffff;font-weight:800}
+.vsp .vsp-row{flex-wrap:wrap}
+.vsq:focus-visible{outline:4px solid #fff;outline-offset:2px}
+.vs-pop{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.65);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.vs-pop[hidden]{display:none!important}
+.vs-pop .bx{box-sizing:border-box;width:100%;max-width:440px;max-height:85vh;overflow:auto;padding:24px 22px 22px;border-radius:20px;border:2px solid #4A5ECA;background:#131517;color:#eceef0;text-align:left;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.vs-pop h3{margin:0 0 10px!important;font-size:24px!important;font-weight:800!important;line-height:1.25!important;color:#fff!important;font-family:inherit!important;letter-spacing:normal!important;text-transform:none!important}
+.vs-pop p{margin:0 0 10px!important;font-size:19px!important;line-height:1.55!important;color:#e4e7ea!important}
+.vs-pop .x{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;margin-top:10px;border:0;border-radius:14px;background:#4A5ECA;color:#ffffff;font-size:20px;font-weight:800;cursor:pointer}
+.vs-pop .x:focus-visible{outline:4px solid #fff;outline-offset:3px}
+</style>
+<div id="vs-start">
+  <div class="vs-kicker">New to Viking Shelters</div>
+  <h1>Start Here</h1>
+  <p class="vs-lead">We sell <b>12-foot-wide DIY tunnel shelters</b> and <b>Quonset hut kits</b> nationwide, with local build help in the Pacific Northwest. Both are hillside preparedness shelters. The Viking Shelter is 12 feet wide (12&nbsp;&times;&nbsp;40 is the usual size; shorter or longer is fine). Anything wider than 12 feet is a Quonset hut, starting at 16 feet wide.</p>
+  <p class="vs-lead">New here? Design a shelter in 3D first, then tell us about your land and your project. The 3D builder and SteelX calculator give rough estimates only. They show how a Viking Shelter goes together and roughly what it takes, not an exact quote or engineered plan. The form takes about 10 minutes.</p>
+  <div class="vs-call">Rather talk to a person?
+    <div class="vs-call-row"><a class="tel" href="tel:+15555550100">Call (555) 555-0100</a><a class="mail" href="https://www.vikingshelters.com/contact-us">Contact us</a></div>
+  </div>
+  <div class="vs-steps-label">Three easy steps</div>
+  <div class="vs-steps">
+    <a class="vs-step first" href="#design">
+      <span class="vs-row"><span class="vs-n">1</span><span class="vs-of">Step 1 of 3</span></span>
+      <strong>Design your shelter in 3D</strong>
+      <span class="d">Pick a Viking Shelter or a Quonset hut, or go straight to the SteelX calculator. Numbers are rough estimates.</span>
+      <span class="vs-desk">These 3D models work best on a desktop or laptop computer. They still work on your phone.</span>
+      <span class="vs-go">Start Step 1 &darr;</span>
+    </a>
+    <a class="vs-step" href="#questionnaire">
+      <span class="vs-row"><span class="vs-n">2</span><span class="vs-of">Step 2 of 3</span></span>
+      <strong>Tell us about your project</strong>
+      <span class="d">Fill out the project questionnaire: your land, size, and how you want to build.</span>
+      <span class="vs-go">Go to Step 2 &darr;</span>
+    </a>
+    <a class="vs-step" href="#we-contact-you">
+      <span class="vs-row"><span class="vs-n">3</span><span class="vs-of">Step 3 of 3</span></span>
+      <strong>We contact you</strong>
+      <span class="d">We review your answers and reply within 2 business days.</span>
+      <span class="vs-go">See Step 3 &darr;</span>
+    </a>
+  </div>
+  <div class="vs-pop" id="vs-pop" role="dialog" aria-modal="true" aria-labelledby="vs-poph" hidden><div class="bx"><h3 id="vs-poph">Filling out the questionnaire</h3><p>Tap a white box to type in it. Tap a choice to pick it. Picked choices turn blue.</p><p>Questions marked <b>(required)</b> must be filled in. Skip anything you are not sure about.</p><p>When you are done, tap <b>Send my project</b> at the bottom. We reply within 2 business days.</p><button type="button" class="x" id="vs-popx">Close</button></div></div>
+</div>
+<script>
+(function(){
+  var root=document.getElementById('vs-start');
+  if(!root)return;
+  /* v1114h: inside the Squarespace editor, change nothing (the editor re-renders blocks and must stay in control) */
+  function vsInEditor(){
+    try{if(window.top!==window.self)return true}catch(e){return true}
+    var c=' '+(document.documentElement.className||'')+' '+((document.body&&document.body.className)||'')+' ';
+    if(/\s(sqs-edit-mode|sqs-edit-mode-active|sqs-is-page-editing)\s/.test(c))return true;
+    if(/[?&](editMode|sqs-edit|safe-mode)=/i.test(location.search))return true;
+    return false;
+  }
+  if(vsInEditor()){root.setAttribute('data-vs-editor','1');return}
+  var B1='.fe-block-yui_3_17_2_1_1794652415089_1735',B2='.fe-block-3a706be426dcff4c6d7f',BF='.fe-block-706e04b73328dafe97da',B3='.fe-block-yui_3_17_2_1_1794652415089_2534';
+  function q(s){return document.querySelector(s)}
+  function prog(n,title,skip){
+    var d=document.createElement('div');d.className='vsp';d.setAttribute('data-vsp',n);
+    var bar='';for(var i=1;i<=3;i++)bar+='<i'+(i<=n?' class="on"':'')+'></i>';
+    d.innerHTML='<span class="vsp-row"><span class="vsp-of">Step '+n+' of 3</span>'+(n===2?'<button type="button" class="vsq" data-help="form"><span aria-hidden="true" class="vsq-i">?</span>How to fill this out</button>':'')+'</span><span class="vsp-bar" aria-hidden="true">'+bar+'</span><span class="vsp-t">'+title+'</span>'+(skip?'<a class="vsp-skip" href="#questionnaire">'+skip+'</a>':'');
+    return d;
+  }
+  function bindAnchor(id, el){
+    if(!el)return;
+    var cur=document.getElementById(id);
+    if(cur&&cur!==el){
+      /* Prefer the step strip so "How to fill this out" stays in view. Never remove a Squarespace block id. */
+      if(cur.classList&&cur.classList.contains('vsp'))return;
+      if(cur.hasAttribute('data-block-id')||(cur.className&&String(cur.className).indexOf('fe-block')!==-1)||cur.tagName==='SECTION')return;
+      try{cur.removeAttribute('id')}catch(err){}
+    }
+    if(!document.getElementById(id))el.id=id;
+  }
+  function ensure(){
+    /* anchors: never take over a Squarespace block id; put ids on our step strips */
+    if(!document.getElementById('questionnaire-form')){
+      var f=q(BF);
+      if(f){var a=document.createElement('div');a.id='questionnaire-form';f.insertBefore(a,f.firstChild);}
+    }
+    /* Step 1 strip above the 3D builder */
+    var vb=document.getElementById('vsbx');
+    if(vb&&!q('[data-vsp="1"]'))vb.parentNode.insertBefore(prog(1,'Design your shelter in 3D','Skip the 3D model and go to Step 2'),vb);
+    bindAnchor('design',q('[data-vsp="1"]')||vb);
+    /* Step 2 strip at the top of the questionnaire heading */
+    var h2=q(B2+' .sqs-html-content');
+    if(h2&&!q('[data-vsp="2"]'))h2.insertBefore(prog(2,'Tell us about your project'),h2.firstChild);
+    if(h2){var t=h2.querySelector('[data-vsp="2"] .vsp-t');if(t)t.style.display='none';}
+    if(h2){var hh=h2.querySelector('h2');if(hh&&/^\s*Start Here:\s*/i.test(hh.textContent))hh.textContent=hh.textContent.replace(/^\s*Start Here:\s*/i,'');}
+    bindAnchor('questionnaire',q('[data-vsp="2"]')||h2);
+    /* Step 3 card */
+    var s3=q(B3+' .sqs-html-content');
+    if(s3&&!q('[data-vsp="3"]')){
+      var p3=prog(3,'');p3.querySelector('.vsp-t').style.display='none';s3.insertBefore(p3,s3.firstChild);
+      var ps=s3.querySelectorAll('p');
+      for(var j=0;j<ps.length;j++){if(!ps[j].textContent.trim())ps[j].style.display='none';}
+      for(var i=0;i<ps.length;i++){if(/^\s*Step 3\.\s*We contact you\s*$/i.test(ps[i].textContent)){ps[i].classList.add('vs3-h');ps[i].textContent='We contact you';break;}}
+      var c=document.createElement('a');c.className='vs3-call';c.href='tel:+15555550100';c.textContent='Call (555) 555-0100';s3.appendChild(c);
+    }
+    bindAnchor('we-contact-you',q('[data-vsp="3"]')||s3);
+    decorateForm();
+  }
+
+  var COPY_NOTE='Writing a long answer? Copy it before you hit Send (select all, then copy) so nothing gets lost if it doesn\'t go through. You can always email it to us too.';
+  function isTyping(el){
+    if(!el||!el.tagName)return false;
+    if(el.tagName==='TEXTAREA')return true;
+    if(el.tagName!=='INPUT')return false;
+    var t=(el.getAttribute('type')||'text').toLowerCase();
+    return t==='text'||t===''||t==='email'||t==='tel'||t==='number'||t==='search'||t==='url';
+  }
+  function fmtCount(n){n=n||0;return (n===1?'1':String(n).replace(/\B(?=(\d{3})+(?!\d))/g,','))+' character'+(n===1?'':'s')}
+  function afterField(el){
+    var n=el.nextElementSibling;
+    return (n&&n.classList&&n.classList.contains('form-input-effects'))?n:el;
+  }
+  function onType(e){
+    var el=e.target;
+    if(!isTyping(el))return;
+    var next=afterField(el).nextElementSibling,count,note;
+    if(next&&next.classList.contains('vs-char-count'))count=next;
+    else if(next&&next.classList.contains('vs-ta-foot')){count=next.querySelector('.vs-char-count');note=next.querySelector('.vs-copy-note')}
+    if(!count){decorateForm();return;}
+    setCount(count,note,(el.value||'').length,el);
+  }
+  function fieldShowsCount(el){
+    if(!el||!el.getAttribute)return false;
+    if(el.getAttribute('maxlength')||el.getAttribute('minlength'))return true;
+    return el.tagName==='TEXTAREA';
+  }
+  function setCount(count,note,n,el){
+    var t=fmtCount(n);if(count.textContent!==t)count.textContent=t;
+    var show=!!(el&&fieldShowsCount(el)&&(el===document.activeElement||n>0));
+    if(count.classList){count.classList.toggle('is-empty',!n);count.classList.toggle('is-active',show);}
+    if(note){var L=n>3000;if(note.classList.contains('is-long')!==L)note.classList.toggle('is-long',L)}
+  }
+  var decorating=false;
+  function decorateForm(){
+    var root=q(BF); if(!root||decorating)return;
+    decorating=true;
+    try{
+      if(root.getAttribute('data-vs-enhance')!=='1'){
+        root.setAttribute('data-vs-enhance','1');
+        root.addEventListener('input',onType);
+        root.addEventListener('change',onType);
+        root.addEventListener('focusin',onType);
+        root.addEventListener('focusout',function(e){setTimeout(function(){onType(e)},0);});
+      }
+      var tas=[].slice.call(root.querySelectorAll('textarea'));
+      var last=tas.length>=2?tas.slice(-2):[];
+      var typing=[].filter.call(root.querySelectorAll('input,textarea'),isTyping);
+      var keep=[];
+      typing.forEach(function(el){
+        var anchor=afterField(el),next=anchor.nextElementSibling,want=last.indexOf(el)!==-1,foot,count,note=null;
+        if(want){
+          if(next&&next.classList.contains('vs-ta-foot'))foot=next;
+          else{
+            foot=document.createElement('div');foot.className='vs-ta-foot';
+            if(next&&next.classList.contains('vs-char-count')){anchor.parentNode.insertBefore(foot,next);foot.appendChild(next);}
+            else anchor.parentNode.insertBefore(foot,anchor.nextSibling);
+          }
+          note=foot.querySelector('.vs-copy-note');
+          if(!note){note=document.createElement('p');note.className='vs-copy-note';note.textContent=COPY_NOTE;foot.insertBefore(note,foot.firstChild);}
+          count=foot.querySelector('.vs-char-count');
+          if(!count){count=document.createElement('p');count.className='vs-char-count';count.setAttribute('aria-hidden','true');foot.appendChild(count);}
+          keep.push(foot);
+        }else{
+          if(next&&next.classList.contains('vs-ta-foot')){
+            count=next.querySelector('.vs-char-count');
+            if(count)next.parentNode.insertBefore(count,next);
+            next.parentNode.removeChild(next);
+            next=anchor.nextElementSibling;
+          }
+          if(next&&next.classList.contains('vs-char-count'))count=next;
+          else{count=document.createElement('p');count.className='vs-char-count';count.setAttribute('aria-hidden','true');anchor.parentNode.insertBefore(count,anchor.nextSibling);}
+          keep.push(count);
+        }
+        setCount(count,note,(el.value||'').length,el);
+      });
+      [].forEach.call(root.querySelectorAll('.vs-char-count,.vs-ta-foot'),function(n){
+        if(keep.indexOf(n)===-1&&keep.indexOf(n.parentNode)===-1&&n.parentNode)n.parentNode.removeChild(n);
+      });
+    }finally{decorating=false;}
+  }
+  function headerOffset(){
+    var h=document.querySelector('#header, header, .header');
+    var y=h?Math.ceil(h.getBoundingClientRect().height):100;
+    return Math.max(72,Math.min(y,160))+8;
+  }
+  function applyMargins(){
+    var off=headerOffset();
+    ['design','questionnaire','questionnaire-form','we-contact-you'].forEach(function(id){
+      var el=document.getElementById(id);
+      if(el)el.style.scrollMarginTop=off+'px';
+    });
+  }
+  function go(id,e){
+    if(e)e.preventDefault();
+    ensure();
+    /* prefer the step strip even if a Squarespace section already has the id */
+    var el=null;
+    if(id==='design')el=q('[data-vsp="1"]')||document.getElementById('design')||document.getElementById('vsbx');
+    else if(id==='questionnaire'||id==='questionnaire-form')el=q('[data-vsp="2"]')||document.getElementById(id)||q(B2);
+    else if(id==='we-contact-you')el=q('[data-vsp="3"]')||document.getElementById('we-contact-you')||q(B3);
+    else el=document.getElementById(id);
+    if(!el)return;
+    applyMargins();
+    var off=headerOffset();
+    var top=el.getBoundingClientRect().top+window.pageYOffset-off;
+    if(top<0)top=0;
+    window.scrollTo(0,Math.round(top));
+    try{history.replaceState(null,'','#'+id)}catch(err){}
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a.vs-step, a.vsp-skip');
+    if(!a)return;
+    go((a.getAttribute('href')||'').replace('#',''),e);
+  });
+  var isTouch=!!(window.matchMedia&&matchMedia('(hover: none), (pointer: coarse)').matches),pop=document.getElementById('vs-pop'),popLast=null;
+  if(isTouch)root.classList.add('is-touch');
+  if(pop&&pop.parentNode!==document.body)document.body.appendChild(pop);if(pop&&!isTouch){var ps=pop.querySelectorAll('p');for(var i=0;i<ps.length;i++)ps[i].innerHTML=ps[i].innerHTML.replace(/\bTap\b/g,'Click').replace(/\btap\b/g,'click')}
+  function popClose(){pop.hidden=true;if(popLast)try{popLast.focus()}catch(e){}}
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.vsq');if(b){e.preventDefault();popLast=b;pop.hidden=false;setTimeout(function(){document.getElementById('vs-popx').focus()},30);return}if(e.target===pop||(e.target.id==='vs-popx'))popClose();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden)popClose();});
+  function hidePromoPopup(){
+    var nodes=document.querySelectorAll('.yui-popup-container-node, .sqs-popup-overlay, .sqs-slide-wrapper[data-slide-type="popup"]');
+    for(var i=0;i<nodes.length;i++){
+      var n=nodes[i];
+      if(n.closest&&n.closest('#vs-start,#vsbx,#vs-pop,#vsbx-pop,#vs-sum'))continue;
+      var x=n.querySelector('button[aria-label="Close"],button[aria-label="Dismiss"],button[aria-label="close"],.sqs-popup-close');
+      if(x){try{x.click()}catch(err){}}
+      n.style.setProperty('display','none','important');
+      n.setAttribute('hidden','');
+      n.setAttribute('aria-hidden','true');
+    }
+  }
+  hidePromoPopup();
+  var _promoN=0,_promoIv=setInterval(function(){hidePromoPopup();if(++_promoN>=20)clearInterval(_promoIv);},500);
+  ensure();applyMargins();decorateForm();
+  document.addEventListener('DOMContentLoaded',function(){hidePromoPopup();ensure();applyMargins();decorateForm();});
+  window.addEventListener('load',function(){hidePromoPopup();ensure();applyMargins();decorateForm();});
+  /* v1114h safe watcher: childList only, skips our own nodes, one run per 200ms at most, 60 runs max, stops when done or after 20s */
+  var OWN='.vs-char-count,.vs-ta-foot,.vs-copy-note,.vsp,#questionnaire-form,.vs3-call,#vs-pop,#vs-start';
+  function ours(n){if(!n)return true;var e=n.nodeType===1?n:n.parentNode;return !!(e&&e.closest&&e.closest(OWN))}
+  function done(){
+    var f=q(BF);if(!f||!q('[data-vsp="2"]')||!q('[data-vsp="3"]')||!document.getElementById('questionnaire-form'))return false;
+    var t=[].filter.call(f.querySelectorAll('input,textarea'),isTyping);if(!t.length)return false;
+    for(var i=0;i<t.length;i++){var x=afterField(t[i]).nextElementSibling;if(!x||!(x.classList.contains('vs-char-count')||x.classList.contains('vs-ta-foot')))return false}
+    return f.querySelectorAll('.vs-ta-foot').length>=Math.min(2,f.querySelectorAll('textarea').length);
+  }
+  var runs=0,timer=0,mo=null,iv=0,t0=Date.now(),stopped=false;
+  function stop(){stopped=true;if(mo)mo.disconnect();mo=null;clearInterval(iv);clearTimeout(timer);timer=0;root.setAttribute('data-vs-watch','off '+runs)}
+  function run(){
+    timer=0;if(stopped)return;
+    if(++runs>60||Date.now()-t0>20000){stop();return}
+    ensure();applyMargins();
+    if(mo)mo.takeRecords();
+    if(done())stop();
+  }
+  function later(){if(!timer&&!stopped)timer=setTimeout(run,200)}
+  iv=setInterval(later,500);
+  if(window.MutationObserver){
+    mo=new MutationObserver(function(list){
+      for(var i=0;i<list.length;i++){
+        var m=list[i],j,hit=false;
+        if(ours(m.target)&&m.target!==document.body){continue}
+        for(j=0;j<m.addedNodes.length;j++)if(!ours(m.addedNodes[j])){hit=true;break}
+        if(!hit)for(j=0;j<m.removedNodes.length;j++){var r=m.removedNodes[j];if(!(r.nodeType===1&&r.matches&&r.matches(OWN))&&r.nodeType!==3){hit=true;break}}
+        if(hit){later();return}
+      }
+    });
+    mo.observe(document.body||document.documentElement,{childList:true,subtree:true});
+  }
+  if(done())stop();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+/* audit fixes 2026-10-30 */
+#vsb{font-size:16px}
+#vsb .tab{font-size:14px;min-height:48px}
+#vsb .btn{min-height:44px}
+#vsb .btn.sm{min-height:44px;height:auto;font-size:14px;padding:0 12px}
+#vsb .btn.sm.icon{min-width:44px}
+#vsb .foot{font-size:14px;color:#9aa2aa}
+#vsb .hint,#vsb .sub,#vsb .disc,#vsb .stat .f,#vsb .pill,#vsb .lab,#vsb .glass small,#vsb .g-br{font-size:14px}
+#vsb .zopt,#vsb .zopt select{font-size:15px}
+#vsb .zopt select{min-height:44px}
+#vsb input[type=checkbox]{width:26px;height:26px}
+#vsb label:has(input[type=checkbox]){min-height:44px;display:inline-flex;align-items:center;gap:8px}
+#vsb .range{height:12px;border-radius:8px}
+#vsb .range::-webkit-slider-thumb{width:32px;height:32px}
+#vsb .range::-moz-range-thumb{width:24px;height:24px}
+#vsb .seg b,#vsb .seg span,#vsb .zcl b,#vsb [class*=seg] b{word-break:normal;overflow-wrap:normal;hyphens:none}
+#vsb .tour .tpop{font-size:16px;max-width:360px}
+#vsb .tour .tring{pointer-events:none}
+#vsb .tour{pointer-events:none}#vsb .tour .tpop{pointer-events:auto}
+#vsb .tab .ls{display:none}
+#vsb .tdisc{font-size:15px;line-height:1.45}
+#vsb .gtot .v{font-size:28px}
+#vsb .qhp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+@media (max-width:820px){
+ #vsb .top{padding:6px 10px;gap:6px}
+ #vsb .top .brand span{display:none}
+ #vsb .tabs{gap:4px;padding:6px}
+ #vsb .tab{padding:0 10px;min-height:44px;font-size:14px}
+ #vsb .tab .lf{display:none}#vsb .tab .ls{display:inline}
+ #vsb .sum{padding:4px 8px calc(4px + env(safe-area-inset-bottom))}
+ #vsb .sum .c .l{font-size:12px}#vsb .sum .c .v{font-size:14px}
+ #vsb .sum .c:nth-child(n+4):not(:last-of-type){display:none}
+ #vsb .g-tl{top:66px!important;max-width:70%}
+}
+#vsb #vsb-pal .chip .zcl,#vsb #vsb-pal .chip .zcl b,#vsb .seg,#vsb .seg b{overflow-wrap:normal!important;word-break:normal!important;hyphens:none}
+#vsb #vsb-pal .chip .zcl b{font-size:15px}
+#vsb .seg{font-size:13px;text-align:center;line-height:1.15}
+#vsb .btn{font-size:15px}
+#vsb .btn.sm,#vsb .btn .t,#vsb .btn.sm .t{font-size:14px!important}
+#vsb .brand span,#vsb .glass small,#vsb .glass .lbl,#vsb .tab,#vsb .tab .num,#vsb .sum .l,#vsb .sum .pill,#vsb .pill,#vsb .glass strong{font-size:14px!important}
+#vsb .tab{min-height:48px!important}
+#vsb #vsb-sumcta{min-height:44px}
+@media (max-width:820px){#vsb .tab{min-height:44px!important}#vsb .tab .num{display:none}}
+#vsb .btn,#vsb .ghl,#vsb .sub,#vsb .stat .l,#vsb .stat .f,#vsb .stat .f a,#vsb .g-br,#vsb .brand b,#vsb .hint,#vsb .disc,#vsb .lab,#vsb small{font-size:max(14px,1em)!important}
+#vsb .sub,#vsb .stat .f{font-size:15px!important}
+#vsb .card h4,#vsb .specs,#vsb .specs li,#vsb .found,#vsb .rules,#vsb .rules li,#vsb .card{font-size:15px!important}
+#vsb .foot,#vsb .found b{font-size:14px!important}
+@media (max-width:820px){#vsb .tabs .tab .num{display:none!important}#vsb .tabs .tab{padding:0 12px!important;gap:0!important}#vsb .tabs{gap:4px!important;padding:6px!important}}
+#vsb .seg b,#vsb .seg small{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
+#vsb .seg.icn{padding:0;gap:1px}#vsb .seg.icn .sgi{width:26px;height:26px;background:rgba(255,255,255,.35)!important;border-radius:7px}#vsb .seg.icn .sgi svg{width:18px;height:18px}#vsb .seg.icn small{font-size:11px;white-space:nowrap;overflow:visible;text-overflow:clip}
+#vsb .seglg{display:grid;grid-template-columns:1fr;gap:6px;margin:8px 0 4px}#vsb .seglg .lgi{display:flex;align-items:center;gap:10px;min-height:48px;padding:4px 10px;border:2px solid #2a2d31;border-radius:10px;background:#15171a;color:#f2f2f2;font-size:16px;text-align:left;cursor:pointer}
+#vsb .seglg .lgi.sel{border-color:#fff;background:#23262b}#vsb .seglg .lgi i{font-style:normal;font-weight:700;opacity:.6;width:18px}#vsb .seglg .lgi .zic{width:34px;height:34px}#vsb .seglg .lgi b{flex:1;white-space:normal}#vsb .seglg .lgi span{opacity:.8;white-space:nowrap}
+@media(min-width:601px){#vsb .seglg{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}}
+#vsb .sgi svg,#vsb .seglg .zic svg{fill:none!important;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px}#vsb .seglg .zic{display:grid;place-items:center;border-radius:9px;color:#0b0c0d}#vsb .seg.icn .sgi{display:grid;place-items:center;color:#0b0c0d}

@@ -1,0 +1,31 @@
+#vsb .lhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#vsb .btn.help{min-height:44px;font-size:16px;padding:0 16px;border-radius:12px}
+#vsb .pane[data-pane="1"] .sub{font-size:16px}
+#vsb .llab{font-size:16px;font-weight:700;margin:14px 0 8px;color:var(--tx)}
+#vsb #vsb-pal.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+#vsb #vsb-pal .chip{height:auto;min-height:60px;padding:8px 12px;border-radius:14px;font-size:16px;gap:10px;justify-content:flex-start;text-align:left;color:var(--tx)}
+#vsb #vsb-pal .chip .zic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;flex:none;color:#0b0c0d}
+#vsb #vsb-pal .chip .zic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#vsb #vsb-pal .chip .zcl{display:flex;flex-direction:column;line-height:1.2}#vsb #vsb-pal .chip .zcl b{font-size:16px}#vsb #vsb-pal .chip .zcl small{font-size:14px}
+#vsb .lrow{display:flex;align-items:center;gap:10px;margin:6px 0 10px;flex-wrap:wrap}
+#vsb .lsum{flex:1 1 220px;font-size:17px;line-height:1.4;padding:12px 14px;border-radius:12px;background:var(--s2);border:1px solid var(--line)}#vsb .lsum b{color:var(--or2)}#vsb .lsum.bad{border-color:var(--bad);color:#ffb4a8}
+#vsb .btn.big{min-height:52px;font-size:16px;padding:0 18px;border-radius:12px}#vsb .btn[disabled]{opacity:.45;cursor:default}
+#vsb .pane[data-pane="1"] .seg{font-size:14px}#vsb .pane[data-pane="1"] .seg small{font-size:12.5px}#vsb .pane[data-pane="1"] .seg.sel{outline:3px solid #fff;outline-offset:-3px;z-index:3}
+#vsb .pane[data-pane="1"] .ins::before{content:'';position:absolute;inset:-9px}
+#vsb .pane[data-pane="1"] .ruler{font-size:14px}
+#vsb .zcard{display:block;padding:16px;border-radius:16px;border:2px solid var(--or);background:var(--s2);font-size:16px}
+#vsb .zcard.empty{border:2px dashed var(--line2);color:#c3c9cf;display:flex;flex-direction:column;gap:4px}#vsb .zcard.empty b{color:var(--tx);font-size:17px}
+#vsb .zch{display:flex;align-items:center;gap:12px;margin-bottom:12px}#vsb .zch .zic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#0b0c0d;flex:none}#vsb .zch .zic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#vsb .zch div{flex:1}#vsb .zch b{display:block;font-size:19px}#vsb .zch span{font-size:15px;color:#c3c9cf}
+#vsb .zgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}#vsb .zgrid .btn{width:100%}
+#vsb .zgrid .btn,#vsb .zcard .zrem{min-height:56px;height:auto;font-size:16px;border-radius:12px;flex-direction:column;gap:0;line-height:1.2;white-space:normal}#vsb .zgrid .btn small{font-size:13px;font-weight:500;color:#aeb5bc}
+#vsb .zcard .zopt{font-size:16px;gap:10px 14px;margin-top:14px}#vsb .zcard .zopt label{flex-direction:column;align-items:stretch;gap:4px;flex:1 1 200px;color:#c3c9cf;font-size:15px}
+#vsb .zcard .zopt select{min-height:48px;font-size:16px;padding:8px 10px;border-radius:10px}
+#vsb .zcard .zdesc{width:100%;font-size:16px;opacity:1;color:var(--tx)}#vsb .zcard .zwarn{font-size:15px}
+#vsb .zcard .zrem{width:100%;margin-top:14px;background:transparent;border-color:#7a3b33;color:#ffb4a8}
+#vsb .tour{position:fixed;inset:0;z-index:2147483000;pointer-events:none}
+#vsb .tour .tring{position:fixed;border-radius:14px;box-shadow:0 0 0 4px var(--or),0 0 0 9999px rgba(0,0,0,.6);transition:all .25s;pointer-events:none}
+#vsb .tour .tpop{position:fixed;pointer-events:auto;width:min(360px,calc(100vw - 24px));background:#fff;color:#14171a;border-radius:16px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.5);font-size:17px;line-height:1.45}
+#vsb .tour .tpop .tk{font-size:14px;font-weight:700;color:#b5480f;margin-bottom:2px}#vsb .tour .tpop h5{margin:0 0 6px;font-size:20px}#vsb .tour .tpop p{margin:0 0 14px}
+#vsb .tour .tbtns{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}#vsb .tour .tbtns button{min-height:48px;padding:0 18px;border-radius:12px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;border:1px solid #c9ced3;background:#fff;color:#14171a}#vsb .tour .tbtns .tn{background:#f26b1d;border-color:#f26b1d;color:#fff}#vsb .tour .tbtns .tv{margin-right:auto}
+#vsb #vsb-pal .chip{white-space:normal;min-width:0}#vsb #vsb-pal .chip .zcl{min-width:0;overflow-wrap:anywhere}
