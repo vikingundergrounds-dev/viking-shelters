@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Viking Shelters">
+  <rect width="64" height="64" rx="14" fill="#000"/>
+  <path d="M12 48 V30 a20 20 0 0 1 40 0 V48" fill="none" stroke="#4A5FCF" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M26 48 V36.5 a6 6 0 0 1 12 0 V48 Z" fill="#D6C3AE"/>
+  <path d="M10 48.5 H54" stroke="#A9C4D6" stroke-width="2" stroke-linecap="round"/>
+</svg>

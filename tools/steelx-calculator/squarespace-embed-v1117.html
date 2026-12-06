@@ -1,0 +1,267 @@
+<!-- Viking Shelters SteelX Dosage Calculator (V1.1): paste into a Squarespace Code Block. Dave set rates, Nov 10 2026. Shotcrete 1 box/yd; foundation / floor / slab 1 box per 2 yd (11 lb/yd). Thickness not final. -->
+<script>(function(){function vsxFit(){try{var v=document.getElementById('vsx');if(!v||!v.closest)return;
+var b=v.closest('.fe-block');if(b){b.style.gridColumn='1 / -1';b.style.width='auto';b.style.minWidth='0';b.style.maxWidth='100%';b.style.justifySelf='stretch';b.style.boxSizing='border-box';
+var g=b.parentElement;if(g&&g.classList&&g.classList.contains('fluid-engine')&&g.querySelectorAll(':scope>.fe-block').length===1){g.style.gridTemplateRows='auto';g.style.gridAutoRows='auto';b.style.gridRow='1 / 2';b.style.height='auto'}}
+var w=b||v.closest('.sqs-block');var e=v.parentElement;while(e&&e!==w&&e!==document.body){e.style.maxWidth='100%';e.style.minWidth='0';e=e.parentElement}
+var sec=v.closest('section');if(sec){var c=sec.querySelectorAll('.content-wrapper,.content');for(var i=0;i<c.length;i++)c[i].style.maxWidth='none'}
+var de=document.documentElement;if(b&&de.scrollWidth>de.clientWidth+1){b.style.gridColumn='2 / -2';if(window.console)console.warn('vsxFit: page overflowed, using inner grid columns')}
+}catch(err){if(window.console)console.warn('vsxFit skipped',err)}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',vsxFit);else vsxFit();window.addEventListener('load',vsxFit);window.addEventListener('resize',function(){clearTimeout(vsxFit.t);vsxFit.t=setTimeout(vsxFit,200)})})();</script>
+<style>
+#vsx{--bg:#0b0c0d;--s1:#131517;--s2:#1a1d20;--s3:#23272b;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--tx:#eceef0;--mu:#99a1a9;--or:#4A5ECA;--or2:#A7C4D6;--ok:#3ecf8e;--bad:#ff6363;
+position:relative;width:100%;max-width:100%;min-width:0;background:var(--bg);color:var(--tx);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-align:left;-webkit-font-smoothing:antialiased;letter-spacing:normal}
+#vsx *,#vsx *::before,#vsx *::after{box-sizing:border-box}
+@supports (overflow:clip){#vsx{overflow-x:clip}}
+#vsx .app>*{min-width:0}
+#vsx h1,#vsx h2,#vsx h3,#vsx h4,#vsx p,#vsx ul,#vsx ol{margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none;color:inherit}
+#vsx button,#vsx input,#vsx textarea,#vsx select{font:inherit;color:inherit;letter-spacing:normal;text-transform:none}
+#vsx svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#vsx .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 28px;background:#000;border-bottom:1px solid var(--line)}
+#vsx .brand{display:flex;align-items:center;gap:12px}
+#vsx .logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(145deg,var(--or),#3E50B8);display:grid;place-items:center;box-shadow:0 6px 18px rgba(74,94,202,.35)}
+#vsx .brand b{display:block;white-space:nowrap;font-size:15px;letter-spacing:.14em;font-weight:800}
+#vsx .brand span{display:block;font-size:12px;color:var(--mu)}
+#vsx .tag{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--or2);border:1px solid rgba(74,94,202,.35);background:rgba(74,94,202,.1);padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:middle}
+#vsx .acts{display:flex;gap:8px;flex-wrap:wrap}
+#vsx .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--line2);background:var(--s2);color:var(--tx);font-weight:600;font-size:13px;cursor:pointer;transition:background .18s,border-color .18s,transform .12s,box-shadow .18s;white-space:nowrap}
+#vsx .btn:hover{background:var(--s3);border-color:rgba(255,255,255,.22)}
+#vsx .btn:active{transform:translateY(1px)}
+#vsx .btn.pri{background:#4A5ECA;border-color:transparent;color:#ffffff;box-shadow:0 6px 18px rgba(74,94,202,.28)}
+#vsx .btn.pri:hover{filter:brightness(1.07)}
+#vsx .btn.on{background:rgba(74,94,202,.16);border-color:rgba(74,94,202,.55);color:#D9E4EE}
+#vsx .btn.ghost{background:transparent}
+#vsx .btn.sm{height:30px;padding:0 10px;font-size:12px;border-radius:8px}
+#vsx .btn.icon{width:36px;padding:0}
+#vsx .app{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(380px,1fr);gap:20px;padding:20px 28px 12px}
+#vsx .viewer{position:relative;height:clamp(520px,calc(100vh - 210px),780px);border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#101317;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#vsx .viewer canvas{display:block;width:100%!important;height:100%!important;touch-action:none}
+#vsx .glass{position:absolute;z-index:3;display:flex;align-items:center;gap:6px;padding:6px;border-radius:14px;background:rgba(14,16,19,.58);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border:1px solid rgba(255,255,255,.1);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#vsx .glass .btn{background:transparent;border-color:transparent;height:34px}
+#vsx .glass .btn:hover{background:rgba(255,255,255,.07)}
+#vsx .glass .btn.on{background:rgba(74,94,202,.2);border-color:rgba(74,94,202,.45)}
+#vsx .g-tl{top:16px;left:16px;padding:8px 14px;flex-direction:column;align-items:flex-start;gap:0;max-width:60%}
+#vsx .g-tl small{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--or2);font-weight:700}
+#vsx .g-tl strong{font-size:15px}
+#vsx .g-tr{top:16px;right:16px}
+#vsx .g-bc{bottom:16px;left:50%;transform:translateX(-50%)}
+#vsx .g-bc .lbl{min-width:190px;text-align:center;font-size:13px;font-weight:600;padding:0 6px}
+#vsx .g-tr2{top:66px;right:16px}
+#vsx .g-br{bottom:24px;right:18px;padding:5px 10px;font-size:11.5px;color:var(--mu)}
+#vsx .dpad{position:absolute;z-index:3;right:18px;bottom:60px;display:none;grid-template-columns:repeat(3,40px);gap:4px}
+#vsx .dpad.show{display:grid}
+#vsx .dpad button{height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(14,16,19,.6);color:#fff;cursor:pointer}
+#vsx .v3msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--mu);font-size:14px;padding:30px;text-align:center}
+#vsx .sep{width:1px;height:22px;background:var(--line2);margin:0 2px}
+#vsx .panel{display:flex;flex-direction:column;height:clamp(520px,calc(100vh - 210px),780px);background:var(--s1);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#vsx .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px;border-bottom:1px solid var(--line);background:var(--s2)}
+#vsx .tab{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 4px;border-radius:12px;border:0;background:transparent;color:var(--mu);cursor:pointer;font-size:12px;font-weight:600;transition:background .18s,color .18s}
+#vsx .tab:hover{color:var(--tx);background:rgba(255,255,255,.04)}
+#vsx .tab .num{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;border:1px solid var(--line2);transition:all .2s}
+#vsx .tab.on{color:var(--tx);background:rgba(74,94,202,.1)}
+#vsx .tab.on .num{background:var(--or);border-color:var(--or);color:#ffffff}
+#vsx .pane{display:none;padding:22px;overflow:auto;flex:1;animation:vsxIn .25s ease}
+#vsx .pane.on{display:block}
+@keyframes vsxIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#vsx .pane::-webkit-scrollbar{width:8px}#vsx .pane::-webkit-scrollbar-thumb{background:#2c3135;border-radius:8px}
+#vsx .h{font-size:18px;font-weight:700;margin-bottom:4px}
+#vsx .sub{color:var(--mu);font-size:13px;margin-bottom:18px}
+#vsx .lab{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--mu);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
+#vsx .inp{width:100%;height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:#0e1012;color:var(--tx);outline:none;transition:border-color .18s,box-shadow .18s}
+#vsx textarea.inp{height:auto;padding:10px 12px;resize:vertical}
+#vsx .inp:focus{border-color:var(--or);box-shadow:0 0 0 3px rgba(74,94,202,.18)}
+#vsx .field{margin-bottom:16px}
+#vsx .hint{font-size:12px;color:var(--mu);margin-top:6px}
+#vsx .warn{font-size:12.5px;color:#A7C4D6;background:rgba(74,94,202,.08);border:1px solid rgba(74,94,202,.25);padding:8px 10px;border-radius:10px;margin-top:8px}
+#vsx .readout{display:flex;align-items:flex-end;justify-content:space-between;padding:18px;border-radius:16px;background:radial-gradient(120% 140% at 0% 0%,rgba(74,94,202,.16),transparent 55%),var(--s2);border:1px solid var(--line);margin-bottom:14px}
+#vsx .big{font-size:40px;font-weight:800;line-height:1;letter-spacing:-.02em}
+#vsx .big small{font-size:15px;color:var(--mu);font-weight:600;margin-left:3px}
+#vsx .big em{font-style:normal;color:var(--or);margin:0 6px}
+#vsx .range{width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--or) var(--p,40%),#2a2f34 var(--p,40%));outline:none;margin:6px 0 14px}
+#vsx .range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--or);box-shadow:0 2px 10px rgba(0,0,0,.5);cursor:pointer}
+#vsx .range::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid var(--or);cursor:pointer}
+#vsx .presets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+#vsx .preset{padding:10px;border-radius:12px;border:1px solid var(--line2);background:var(--s2);cursor:pointer;text-align:center;font-weight:700;transition:all .18s}
+#vsx .preset small{display:block;font-weight:500;font-size:11px;color:var(--mu)}
+#vsx .preset:hover{border-color:rgba(74,94,202,.5)}
+#vsx .preset.on{border-color:var(--or);background:rgba(74,94,202,.12)}
+#vsx .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#vsx .pill{position:relative;display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:600;letter-spacing:.02em;text-transform:none;padding:1px 8px;border-radius:99px;color:#A7C4D6;background:rgba(74,94,202,.12);border:1px solid rgba(74,94,202,.3);cursor:help;white-space:nowrap}
+#vsx .pill.ex{color:#c8d0d8;background:rgba(255,255,255,.06);border-color:var(--line2)}
+#vsx .pill.ok{color:#9ff0c9;background:rgba(62,207,142,.1);border-color:rgba(62,207,142,.3)}
+#vsx [data-tip]:hover::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);width:max-content;max-width:240px;white-space:normal;background:#000;color:#fff;font-size:12px;font-weight:500;padding:7px 10px;border-radius:8px;border:1px solid var(--line2);box-shadow:0 8px 24px rgba(0,0,0,.5);z-index:20;pointer-events:none;line-height:1.35}
+#vsx .card{padding:16px;border-radius:16px;background:var(--s2);border:1px solid var(--line);margin-bottom:14px}
+#vsx .card h4{font-size:13px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+#vsx .specs li{list-style:none;padding:7px 0;border-top:1px solid var(--line);font-size:13px;color:#cfd4d9}
+#vsx .specs li:first-child{border-top:0}
+#vsx .specs b{color:var(--tx)}
+#vsx .found{position:relative;padding:16px 16px 16px 52px;border-radius:16px;background:linear-gradient(135deg,rgba(74,94,202,.22),rgba(74,94,202,.06));border:1px solid rgba(74,94,202,.5);margin-bottom:14px;font-size:13px}
+#vsx .found::before{content:"!";position:absolute;left:16px;top:16px;width:24px;height:24px;border-radius:50%;background:var(--or);color:#ffffff;font-weight:900;display:grid;place-items:center}
+#vsx .found b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--or2);margin-bottom:2px}
+#vsx .rule{grid-column:1/-1;padding:12px 16px;border-radius:14px;background:linear-gradient(135deg,rgba(74,94,202,.2),rgba(74,94,202,.06));border:1px solid rgba(74,94,202,.45);font-size:13.5px;line-height:1.5;color:var(--tx)}
+#vsx .rule b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--or2);margin-bottom:3px}
+#vsx .disc{font-size:12px;color:#b9c0c7;padding:12px 14px;border-radius:12px;background:rgba(255,99,99,.05);border:1px solid rgba(255,99,99,.2);margin-top:14px}
+#vsx .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+#vsx .chip{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px 0 10px;border-radius:99px;border:1px solid var(--line2);background:var(--s2);cursor:pointer;font-weight:600;font-size:13px;transition:all .18s}
+#vsx .chip:hover{border-color:rgba(255,255,255,.3);transform:translateY(-1px)}
+#vsx .chip i{width:10px;height:10px;border-radius:50%}
+#vsx .chip small{color:var(--mu);font-weight:500}
+#vsx .strip{position:relative;height:64px;border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:repeating-linear-gradient(135deg,#15181b 0 8px,#191c20 8px 16px);touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#vsx .seg{position:absolute;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;color:#0b0c0d;cursor:grab;border-right:2px solid #0b0c0d;overflow:hidden;white-space:nowrap;transition:filter .15s,box-shadow .15s;min-width:0;z-index:1}
+#vsx .seg.dragging{cursor:grabbing;z-index:3;box-shadow:0 0 0 2px #fff,0 8px 20px rgba(0,0,0,.6);transition:none}
+#vsx .gap{position:absolute;top:0;bottom:0;display:grid;place-items:center;color:var(--mu);font-size:11px;cursor:pointer;border:1.5px dashed transparent;border-radius:8px;transition:all .15s;overflow:hidden;white-space:nowrap}
+#vsx .gap:hover{border-color:rgba(74,94,202,.6);color:#D9E4EE;background:rgba(74,94,202,.06)}
+#vsx .gap.on{border-color:var(--or);background:rgba(74,94,202,.14);color:#D9E4EE}
+#vsx .ins{position:absolute;top:50%;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;background:#0b0c0d;border:1.5px solid var(--or);color:var(--or2);font-weight:800;font-size:14px;line-height:18px;z-index:4;cursor:pointer;padding:0;opacity:.85;transition:all .15s}
+#vsx .ins:hover{opacity:1;transform:translate(-50%,-50%) scale(1.12)}
+#vsx .ins.on{background:var(--or);color:#ffffff;opacity:1}
+#vsx .pend{font-size:12.5px;color:#D9E4EE;background:rgba(74,94,202,.08);border:1px solid rgba(74,94,202,.3);padding:8px 10px;border-radius:10px;margin-bottom:12px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+#vsx .opts{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+#vsx .opts.c3{grid-template-columns:repeat(3,1fr)}
+#vsx .opt{padding:9px 8px;border-radius:10px;border:1px solid var(--line2);background:#0e1012;cursor:pointer;font-weight:600;font-size:12.5px;text-align:center;transition:all .15s}
+#vsx .opt:hover{border-color:rgba(74,94,202,.5)}
+#vsx .opt.on{border-color:var(--or);background:rgba(74,94,202,.12);color:#D9E4EE}
+#vsx .sl{margin-top:12px}#vsx .sl .lab{justify-content:space-between}#vsx .sl .lab b{color:var(--tx);text-transform:none;letter-spacing:0}
+#vsx .sl.off{opacity:.4;pointer-events:none}
+#vsx .tog{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px;cursor:pointer}#vsx .tog input{width:18px;height:18px;accent-color:#4A5ECA}
+#vsx .seg small{font-weight:600;opacity:.75}
+#vsx .seg:hover{filter:brightness(1.08)}
+#vsx .seg.sel{box-shadow:inset 0 0 0 3px #fff}
+#vsx .ruler{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mu);margin:6px 2px 14px}
+#vsx .segbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px;border-radius:12px;background:var(--s2);border:1px solid var(--line);margin-bottom:14px}
+#vsx .segbar strong{margin-right:auto;font-size:13px}
+#vsx .meter{height:8px;border-radius:8px;background:#23272b;overflow:hidden;margin:8px 0 4px}
+#vsx .meter i{display:block;height:100%;background:linear-gradient(90deg,var(--or),var(--or2));transition:width .3s}
+#vsx .meter.over i{background:var(--bad)}
+#vsx .empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:26px 16px;border:1px dashed var(--line2);border-radius:16px;color:var(--mu);margin-bottom:14px}
+#vsx .empty svg{width:44px;height:44px;stroke:var(--or);opacity:.8}
+#vsx .steps{list-style:none;margin-bottom:16px}
+#vsx .steps li{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:12px;cursor:pointer;color:var(--mu);font-weight:600;font-size:13px;transition:background .15s,color .15s;position:relative}
+#vsx .steps li:hover{background:rgba(255,255,255,.04);color:var(--tx)}
+#vsx .steps li .d{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;border:1.5px solid #3a4046;flex:none;background:var(--bg)}
+#vsx .steps li:not(:last-child)::after{content:"";position:absolute;left:22.5px;top:36px;height:14px;width:1.5px;background:#2e3338}
+#vsx .steps li.done{color:#cfd4d9}#vsx .steps li.done .d{background:rgba(62,207,142,.15);border-color:var(--ok);color:var(--ok)}
+#vsx .steps li.on{color:var(--tx);background:rgba(74,94,202,.1)}#vsx .steps li.on .d{background:var(--or);border-color:var(--or);color:#ffffff;box-shadow:0 0 0 4px rgba(74,94,202,.2)}
+#vsx .scard{height:210px;overflow:auto;padding:18px;border-radius:16px;background:var(--s2);border:1px solid var(--line);margin-bottom:12px;min-height:130px}
+#vsx .scard .k{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--or2);text-transform:uppercase}
+#vsx .scard h3{font-size:18px;margin:4px 0 8px}
+#vsx .scard p{color:#cfd4d9;font-size:13.5px}
+#vsx .qty{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 12px;border-radius:10px;background:#0e1012;border:1px solid var(--line);font-size:13px;font-weight:600}
+#vsx .crit{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;color:#ffffff;background:var(--or);padding:2px 8px;border-radius:6px;margin-bottom:8px}
+#vsx .navrow{display:flex;gap:8px}
+#vsx .navrow .btn{flex:1}
+#vsx .est{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+#vsx .stat{padding:14px;border-radius:14px;background:var(--s2);border:1px solid var(--line)}
+#vsx .stat .l{font-size:11.5px;color:var(--mu);font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#vsx .stat .v{font-size:22px;font-weight:800;letter-spacing:-.01em;margin-top:2px}
+#vsx .stat .f{font-size:11.5px;color:var(--mu);margin-top:2px}
+#vsx .stat.hl{background:radial-gradient(130% 130% at 100% 0%,rgba(74,94,202,.18),transparent 60%),var(--s2);border-color:rgba(74,94,202,.35)}
+#vsx *{line-height:inherit}#vsx .brand b .tag{display:inline-block}
+#vsx .wrap{max-width:1180px;margin:0 auto;padding:22px 28px 40px;display:grid;grid-template-columns:400px 1fr;gap:20px}
+#vsx .col{min-width:0}
+#vsx .fld{margin-bottom:14px}
+#vsx .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}
+#vsx .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+#vsx .stat .v small{font-size:13px;color:var(--mu);font-weight:600}
+#vsx .math{font:12.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfd4d9;white-space:pre-wrap;word-break:break-word}
+#vsx .math b{color:var(--or2);font-weight:700}
+#vsx table.ref{width:100%;border-collapse:collapse;font-size:12.5px}
+#vsx table.ref td,#vsx table.ref th{padding:6px 4px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+#vsx table.ref th{color:var(--mu);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+#vsx a{color:var(--or2)}
+#vsx select.inp{appearance:auto}
+@media(max-width:900px){#vsx .wrap{grid-template-columns:1fr;padding:16px}#vsx .stats{grid-template-columns:1fr 1fr}#vsx .top{flex-wrap:wrap;padding:12px 16px}#vsx .brand b{white-space:normal}}
+</style>
+<div id="vsx">
+<div class="top"><div class="brand" style="display:flex;align-items:center;gap:12px"><div class="logo"><svg viewBox="0 0 24 24" fill="none" style="stroke:#ffffff;width:22px;height:22px;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"><path d="M3 20V12a9 9 0 0 1 18 0v8"/><path d="M3 20h18"/><path d="M10 20v-5h4v5"/></svg></div><div><b>VIKING SHELTERS <span class="tag">V1.1</span></b><span>SteelX micro-rebar dosage calculator &#183; shotcrete shell &amp; foundation</span></div></div>
+<button class="btn sm" type="button" id="vsx-reset">Reset defaults</button></div>
+<div class="wrap">
+<div class="rule"><b>Batch plant rule</b>Shotcrete = 1 box of SteelX per cubic yard. Foundations, floors and slabs = 1 box per 2 cubic yards. Every box is 22.5 lb.</div>
+<div class="col">
+ <div class="card"><h4>1 &#183; Pour type</h4>
+  <div class="fld"><div class="lab">What are we pouring?</div>
+   <select class="inp" id="vsx-M">
+    <option value="shell" selected>Shotcrete walls / shell: 1 box per cu yd</option>
+    <option value="found">Foundation / floor / slab pour: 1 box per 2 cu yd</option>
+    <option value="both">Both on one job (shell + foundation / floor / slab)</option>
+   </select>
+   <div class="hint">Box size is fixed at 22.5 lb. Shotcrete = 22.5 lb/yd&#179; (1 box/yd). Foundation / floor / slab = 11 lb/yd&#179; (1 box per 2 yd). Set rate: 1 box per 2 yd. May be raised later.</div></div>
+ </div>
+ <div class="card" id="vsx-shellcard"><h4>2 &#183; Shotcrete shell</h4>
+  <div class="grid2">
+   <div class="fld"><div class="lab">Length (ft)</div><input class="inp" id="vsx-L" type="number" min="4" step="1" value="24"></div>
+   <div class="fld"><div class="lab">Width (ft) <span class="pill ex" data-tip="Arch radius = width / 2. Shelter app is fixed at 12 ft.">RA = W/2</span></div><input class="inp" id="vsx-W" type="number" min="6" step="1" value="12"></div>
+  </div>
+  <div class="fld"><div class="lab">Shotcrete thickness (in) <span class="pill" data-tip="not final, pending John's revised set">not final</span></div><input class="inp" id="vsx-T" type="number" min="1" step="0.5" value="6">
+   <div class="hint">Shell: 24 ga NuRay rib panel &#8594; 4 in spray foam &#8594; shotcrete with SteelX (no rebar mat). Dave's Apr 2026 note: ~6&#8211;8 in.</div></div>
+  <div class="fld"><div class="lab">Shotcrete cu yd override (optional)</div><input class="inp" id="vsx-O" type="number" min="0" step="0.5" placeholder="leave blank to use shell size above">
+   <div class="hint">Enter a yardage here to skip the geometry (e.g. from a batch ticket).</div></div>
+ </div>
+ <div class="card" id="vsx-foundcard"><h4>3 &#183; Foundation / floor / slab pour</h4>
+  <div class="fld"><div class="lab">Foundation / floor / slab concrete (cu yd)</div><input class="inp" id="vsx-F" type="number" min="0" step="0.5" value="0">
+   <div class="hint">Set rate: 1 box per 2 yd. May be raised later.</div></div>
+ </div>
+ <div class="card"><h4>4 &#183; Batching &amp; price</h4>
+  <div class="fld"><div class="lab">Truck / batch (cu yd)</div><input class="inp" id="vsx-K" type="number" min="0.25" step="0.25" value="9"></div>
+  <div class="hint">Price: Viking list price $3.00 / lb = $67.50 per 22.5 lb box. Shipping not included.</div>
+ </div>
+</div>
+<div class="col">
+ <div class="readout"><div><div class="lab" style="margin:0 0 6px">Total SteelX</div><div class="big" id="vsx-big"></div></div><div style="text-align:right;color:var(--mu);font-size:13px" id="vsx-bigsub"></div></div>
+ <div class="stats" id="vsx-stats"></div>
+ <div class="card"><h4>Math (check me)</h4><div class="math" id="vsx-math"></div></div>
+ <div class="card"><h4>Dosage references <span class="pill ex" data-tip="Background only. The calculator uses Dave's set rates (Nov 10 2026).">background</span></h4>
+  <table class="ref"><tr><th>Source</th><th>Use</th><th>lb / yd&#179;</th></tr>
+  <tr><td>Dave (set rates, Nov 10 2026)</td><td>Shotcrete walls / shell: 1 box (22.5 lb) per yd&#179;</td><td><b>22.5</b></td></tr>
+  <tr><td>Dave (set rates, Nov 10 2026)</td><td>Foundation / floor / slab / other non-shotcrete concrete: 11 lb/yd&#179; = 1 box per 2 yd&#179;. Set rate; may be raised later.</td><td><b>11</b></td></tr>
+  <tr><td>John Carr (via Dave, earlier)</td><td>Shotcrete: 18 lb/yd&#179; is enough. Dave set 1 box/yd for simpler math.</td><td>18</td></tr>
+  <tr><td>Dave (email to Rob, Apr 8 2026)</td><td>Shotcrete, past builds, 6&#8211;8 in</td><td>~25</td></tr>
+  <tr><td><a href="https://www.steelxrebar.com/wp-content/uploads/2024/06/SteelX-Rebar-Data-Sheet-US-IMPV1.3.pdf" target="_blank">SteelX 5:25 data sheet</a></td><td>Shrinkage &amp; temp / supported structural / unsupported structural</td><td>9&#8211;16 / 9&#8211;42 / 30&#8211;67</td></tr>
+  <tr><td><a href="https://www.buildtechsourcing.com/_files/ugd/f24762_71947f729c9b4a559c0a3275767a622a.pdf" target="_blank">ICC-ES ESR-5205 (SteelX 5:25)</a></td><td>Evaluated range (footings, slabs, plain concrete)</td><td>9&#8211;36</td></tr>
+  </table>
+  <div class="disc">Estimate only, not for construction. Final dosage for a buried arch shell must come from the engineer of record (John) and/or SteelX. Geometry matches the shelter builder app (legs 32 in, half-round arch, 2 end walls, 21 sq ft door).</div>
+ </div>
+</div>
+</div></div>
+<script>
+(function(){
+var root=document.getElementById('vsx');if(!root)return;var $=function(i){return document.getElementById('vsx-'+i)},DEF={L:24,W:12,T:6,O:'',F:0,K:9,M:'shell'};
+var BOX=22.5,PRICE=3;
+function n(i){var v=parseFloat($(i).value);return isFinite(v)?v:0}
+function f(x,d){return x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function calc(){
+ var M=$('M').value,useS=M!=='found',useF=M!=='shell';
+ $('shellcard').style.display=useS?'':'none';$('foundcard').style.display=useF?'':'none';
+ var L=n('L'),W=n('W')||12,T=n('T'),K=n('K')||1,ov=$('O').value.trim()!=='',O=n('O'),FY=useF?Math.max(0,n('F')):0;
+ var LEG=32/12,RA=W/2,PERIM=Math.PI*RA+2*LEG,ENDA=W*LEG+Math.PI*RA*RA/2,DOOR=21;
+ var area=PERIM*L+2*ENDA-DOOR,geo=area*(T/12)/27,SY=useS?Math.max(0,ov?O:geo):0;
+ var sb=Math.ceil(SY-1e-9),fb=Math.ceil(FY/2-1e-9),boxes=sb+fb,lb=boxes*BOX,cost=lb*PRICE,yd=SY+FY,trucks=Math.ceil(yd/K-1e-9);
+ $('big').innerHTML=f(lb,1).replace(/\.0$/,'')+'<small>lb</small><em>\u00b7</em>'+boxes+'<small>boxes</small>';
+ $('bigsub').innerHTML=f(yd,2)+' yd\u00b3 total<br>\u2248 $'+f(cost,0)+' at $3.00/lb ($67.50/box)';
+ var S=[];
+ if(useS)S.push(['Shotcrete',f(SY,2)+' <small>cu yd</small>',ov?'manual override':f(area,0)+' sq ft shell \u00d7 '+T+' in',ov?'':'<span class="pill" data-tip="not final, pending John\'s revised set">thickness not final</span>']);
+ if(useS)S.push(['Shotcrete boxes',sb+' <small>boxes</small>','1 box / yd\u00b3, rounded up','']);
+ if(useF)S.push(['Foundation / floor / slab',f(FY,2)+' <small>cu yd</small>','11 lb/yd\u00b3, set rate','']);
+ if(useF)S.push(['Foundation boxes',fb+' <small>boxes</small>','1 box / 2 yd\u00b3, rounded up','']);
+ S.push(['SteelX total',f(lb,1)+' <small>lb</small>',boxes+' \u00d7 22.5 lb','']);
+ S.push(['Price','$'+f(cost,0),f(lb,1)+' lb \u00d7 $3.00 (no shipping)','']);
+ S.push(['Loads',trucks+' <small>truck'+(trucks==1?'':'s')+'</small>',K+' yd\u00b3 / truck \u00b7 '+(useS?'shotcrete 1 box per truck-yd':'')+(useS&&useF?' \u00b7 ':'')+(useF?'foundation 1 box per 2 truck-yd':''),'']);
+ $('stats').innerHTML=S.map(function(s){return '<div class="stat'+(s[0]=='SteelX total'||s[0]=='Price'?' hl':'')+'"><div class="l">'+s[0]+' '+s[3]+'</div><div class="v">'+s[1]+'</div><div class="f">'+s[2]+'</div></div>'}).join('');
+ var m=[];
+ if(useS&&!ov)m.push('LEG   = 32/12 = '+f(LEG,3)+' ft      RA = W/2 = '+f(RA,2)+' ft',
+  'PERIM = \u03c0\u00b7RA + 2\u00b7LEG = '+f(PERIM,3)+' ft',
+  'ENDA  = W\u00b7LEG + \u03c0\u00b7RA\u00b2/2 = '+f(ENDA,2)+' sq ft (each end)',
+  'Shell = PERIM\u00b7L + 2\u00b7ENDA \u2212 DOOR(21) = '+f(PERIM,3)+'\u00d7'+L+' + 2\u00d7'+f(ENDA,2)+' \u2212 21 = <b>'+f(area,1)+' sq ft</b>',
+  'Shotcrete yd\u00b3 = Shell \u00d7 (T/12) / 27 = '+f(area,1)+' \u00d7 '+T+'/12 / 27 = <b>'+f(SY,2)+'</b>');
+ if(useS&&ov)m.push('Shotcrete yd\u00b3 = <b>'+f(SY,2)+'</b> (manual override)');
+ if(useS)m.push('Shotcrete boxes = ceil('+f(SY,2)+' \u00d7 1) = <b>'+sb+'</b>');
+ if(useF)m.push('Foundation / floor / slab boxes = ceil('+f(FY,2)+' / 2) = <b>'+fb+'</b>  (set rate: 1 box per 2 yd; may be raised later)');
+ m.push('Boxes = '+(useS?sb:0)+' + '+(useF?fb:0)+' = <b>'+boxes+'</b>',
+  'SteelX = '+boxes+' \u00d7 22.5 lb = <b>'+f(lb,1)+' lb</b>',
+  'Price = '+f(lb,1)+' lb \u00d7 $3.00 = <b>$'+f(cost,2)+'</b>  ('+boxes+' \u00d7 $67.50)',
+  'Loads = ceil('+f(yd,2)+' / '+K+') = '+trucks);
+ $('math').innerHTML=m.join('\n');
+}
+function reset(){for(var k in DEF)$(k).value=DEF[k];calc()}
+root.querySelectorAll('input,select').forEach(function(i){i.oninput=calc;i.onchange=calc});$('reset').onclick=reset;calc();
+})();
+</script>
