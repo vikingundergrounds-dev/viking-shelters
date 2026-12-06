@@ -23,6 +23,7 @@
 | [Start Here](tools/start-here/) | Three steps that route a visitor to the right shelter | [vikingshelters.com/start-here](https://www.vikingshelters.com/start-here) | [demo.html](tools/start-here/demo.html) |
 | [SteelX calculator](tools/steelx-calculator/) | Steel-fiber shotcrete dosing. Boxes, pounds, a rough price | [SteelX calculator](https://www.vikingshelters.com/steelx-calculator) | [index.html](tools/steelx-calculator/index.html) |
 | [Quonset designer](tools/quonset-builder/) | Earlier tunnel designer. Source modules plus a standalone page | [Home](https://www.vikingshelters.com) | [combined.html](tools/quonset-builder/combined.html) |
+| [Watch Our Builds](tools/watch-our-builds/) | A dark video gallery of real Viking builds | [Watch our builds](https://www.vikingshelters.com/watch-our-builds) | [demo.html](tools/watch-our-builds/demo.html) |
 
 Home: [https://www.vikingshelters.com](https://www.vikingshelters.com)
 
