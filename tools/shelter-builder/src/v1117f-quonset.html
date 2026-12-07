@@ -633,7 +633,7 @@ $('rules').innerHTML=[['Soil cover',st.cv+' ft clean soil'+(st.cv>2?' (engineer 
 // summary
 $('sum').innerHTML=[['Length',st.w+' &times; '+c.L+' ft'],['Emergency exit',st.xt?'Yes, shaft + hatch off the back wall':'None']].concat(c.ent?[['Viking arch entry',c.ent.l+' ft, '+c.ent.n+' arches']]:[]).concat(LOFT()?[['Loft',LOFT().ll+' ft at the back']]:[]).concat([['Floor (rough est.)','≈ '+fmt(c.floor)+' sq ft'],['SteelX (rough est.)','≈ '+sx(c).boxes+' boxes'],['Shotcrete (rough est.)','≈ '+vsxYdS(c.cy)+' cu yd <span class="pill" data-tip="Rough estimate. Thickness not final, pending final engineering review" style="font-size:14px">rough est.</span>']]).map(function(x){return '<div class="c"><div class="l">'+x[0]+'</div><div class="v">'+x[1]+'</div></div>'}).join('')+'<button class="btn pri" type="button" id="vsb-sumcta">Get my quote</button>';
 $('sumcta').onclick=quoteGo;
-vsxM(c);renderSteps(c)}
+vsxM(c);renderSteps(c);if(window.VSLiveQuote)window.VSLiveQuote.sync()}
 function renderSteps(c){c=c||calc();
 $('slist').innerHTML=STEPS.map(function(x,i){return '<li class="'+(i===step?'on':(step!==null&&i<step?'done':''))+'" data-i="'+i+'"><span class="d">'+(step!==null&&i<step?'&#10003;':i+1)+'</span><span>'+x[0]+(x[4]?' <span class="pill ex" data-tip="EXAMPLE, depth unconfirmed">example</span>':'')+'</span></li>'}).join('');
 if(step===null){$('scard').innerHTML='<div class="k">Finished shelter</div><h3>'+st.w+' &times; '+c.L+' ft Quonset hut</h3><p>Press Next or pick a step to watch the build happen in order, one layer at a time.</p>';}
@@ -671,7 +671,7 @@ if(Array.isArray(o.z)){var zs=o.z.filter(function(q){return ZK[q[0]]&&q[1]>0}),h
 if(Array.isArray(o.e)){var e=o.e,cl=function(v,a,b,d){v=+v;return isNaN(v)?d:Math.max(a,Math.min(b,v))};st.e={s:cl(e[0],0,3,0)|0,d:cl(e[1],4,16,8),a:cl(e[2],0,45,20),tp:cl(e[3],0,90,60),dr:cl(e[4],0,5,0)|0,ac:e[5]?1:0}}sel=-1;pend=null}
 function shareURL(){return location.href.split('#')[0]+'#d='+enc(getState())}
 function persist(){try{localStorage.setItem('vikingQuonsetDesign',JSON.stringify(getState()))}catch(e){}if(location.hash.indexOf('#d=')===0)try{history.replaceState(null,'','#d='+enc(getState()))}catch(e){}}
-try{var m=location.hash.match(/^#d=([\w-]+)/);if(m)setState(dec(m[1]));else{var ls=localStorage.getItem('vikingQuonsetDesign');if(ls)setState(JSON.parse(ls))}}catch(e){if(window.console)console.warn('Could not load saved design',e)}
+try{if(window.VS_SAVED_STATE&&window.VS_SAVED_STATE.state)setState(window.VS_SAVED_STATE.state);else{var m=location.hash.match(/^#d=([\w-]+)/);if(m)setState(dec(m[1]));else{var ls=localStorage.getItem('vikingQuonsetDesign');if(ls)setState(JSON.parse(ls))}}}catch(e){if(window.console)console.warn('Could not load saved design',e)}
 $('share').onclick=function(){var u=shareURL();if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(function(){toast('Share link copied')},function(){prompt('Copy this share link:',u)});else prompt('Copy this share link:',u)};
 window.vsbRoundTrip=function(){var a=getState();setState(dec(enc(a)));return JSON.stringify(a)===JSON.stringify(getState())};
 // plan / json / print / quote
@@ -704,7 +704,7 @@ var f=$('qform');if(f&&!$('qh')){var h=document.createElement('div');h.className
 })();
 
 $('undo').onclick=undo;$('help').onclick=function(){tabGo(1);window.vsbTour(1)};undoTrack();
-window.VSB={calc:calc,shareURL:shareURL,state:function(){return st},get step(){return step}};
+window.VSB={calc:calc,sx:sx,pieces:pieces,getState:getState,shareURL:shareURL,state:function(){return st},kind:(st.tun!=null||st.lo!=null)?'quonset':'viking',get step(){return step}};if(window.VSLiveQuote)window.VSLiveQuote.sync();if(location.hash.indexOf('#d=')===0||(window.VS_SAVED_STATE&&window.VS_SAVED_STATE.state))try{pick(true)}catch(e){}
 // ================= 3D =================
 var B='https://cdn.jsdelivr.net/npm/three@0.160.0/',B2='https://esm.sh/three@0.160.0';function L3(){return Promise.all([import(B+'+esm'),import(B+'examples/jsm/controls/OrbitControls.js/+esm'),import(B+'examples/jsm/loaders/GLTFLoader.js/+esm'),import(B+'examples/jsm/exporters/GLTFExporter.js/+esm'),import(B+'examples/jsm/environments/RoomEnvironment.js/+esm')]).catch(function(){return Promise.all([import(B2),import(B2+'/examples/jsm/controls/OrbitControls.js'),import(B2+'/examples/jsm/loaders/GLTFLoader.js'),import(B2+'/examples/jsm/exporters/GLTFExporter.js'),import(B2+'/examples/jsm/environments/RoomEnvironment.js')])})}
 L3().then(function(r){init3d(r[0],r[1].OrbitControls,r[2].GLTFLoader,r[3].GLTFExporter,r[4].RoomEnvironment)},function(e){$('v3msg').textContent='3D view unavailable: could not load three.js from the CDN (check your connection). The rest of the builder still works.';if(window.console)console.warn(e)});

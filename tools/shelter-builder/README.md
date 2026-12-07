@@ -18,6 +18,22 @@ Open [`demo.html`](demo.html) in a browser. That is the full page.
 
 The 3D view loads Three.js from a CDN. It needs a network connection. A local static server, or GitHub Pages, is the reliable way to see the model.
 
+## Saved designs and a ballpark estimate
+
+`demo.html` shows a ballpark estimate on the 3D model. It updates as the design changes. **Save design** copies a private link that reopens that design. **Request a real quote** is off until an address is set, and it does not email or submit anything.
+
+Preview from the repo root:
+
+```
+python3 -m http.server 8765
+```
+
+Then open `http://127.0.0.1:8765/tools/shelter-builder/demo.html`. Choose the Viking tunnel and skip to the 3D model.
+
+Unit prices are in [`prices.js`](prices.js), with the public page each one came from. Empty prices are placeholders. Saved-design storage and the quote address are in [`save-config.js`](save-config.js). Leave them blank and Save still works: the design is encoded in the link. A free Supabase database is optional; the SQL is [`supabase/designs.sql`](supabase/designs.sql). Do not put a service role key in the config.
+
+[`shelter-picker-embed-v1117f.html`](shelter-picker-embed-v1117f.html) is unchanged. It is still the Squarespace paste, without this estimate.
+
 ## Live
 
 The builder runs on [vikingshelters.com/start-here](https://www.vikingshelters.com/start-here).
