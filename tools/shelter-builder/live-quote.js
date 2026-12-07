@@ -45,6 +45,7 @@
       roofPieces: pcs.shellN || 0,
       shotcreteYd: fiber.sy,
       foundationYd: c.F,
+      boxes: fiber.boxes,
       entry: ent ? { arches: ent.n, lengthFt: ent.l, roofSqFt: ent.roof, pieces: ent.pcs } : null,
       exitOn: !!st.xt,
       entranceStyle: st.e ? st.e.s : 0,
@@ -77,7 +78,6 @@
     var linkBlock = savedLink
       ? '<label class="vsq-linklab">Private link<input id="vsq-link" readonly value="' + esc(savedLink) + '"></label><p class="vsq-note" id="vsq-save-note"></p>' + (dirty ? '<p class="vsq-note warn">This design changed after the link was saved. Save again to capture it.</p>' : "")
       : '<p class="vsq-note" id="vsq-save-note"></p>';
-    var sendOn = !!quoteUrl();
     return (
       '<p class="vsq-k">Ballpark estimate</p>' +
       '<p class="vsq-total" id="vsq-total">' + esc(quote.totalText) + "</p>" +
@@ -86,11 +86,9 @@
       '<div class="vsq-foot">' +
       '<div class="vsq-acts">' +
         '<button type="button" class="vsq-save" id="vsq-save">Save design</button>' +
-        '<button type="button" class="vsq-req" id="vsq-req"' + (sendOn ? "" : " disabled") + ">Request a real quote</button>" +
+        '<button type="button" class="vsq-req" id="vsq-req">Request a real quote</button>' +
       "</div>" +
-      (sendOn
-        ? '<p class="vsq-note">Sends this design, the part list, and this estimate to the address set by Viking Shelters.</p>'
-        : '<p class="vsq-stub">Not connected yet. This button does not email or submit anything.</p>') +
+      '<p class="vsq-stub">Opens your email with this design and the estimate. Add your name, phone, and where the land is.</p>' +
       linkBlock +
       "</div>"
     );
@@ -234,19 +232,29 @@
     });
   }
 
-  function requestQuote() {
-    var btn = document.getElementById("vsq-req");
-    if (!quoteUrl()) {
-      if (btn) btn.disabled = true;
-      return;
-    }
-    sendQuote().then(function () {
-      var note = document.getElementById("vsq-save-note");
-      if (note) note.textContent = "Quote request sent. We will reply from Viking Shelters.";
-    }, function () {
-      var note = document.getElementById("vsq-save-note");
-      if (note) note.textContent = "The quote request did not go through. Your saved link is still here.";
+  function mailHref(model, quote, link) {
+    var m = model || {};
+    var kind = m.kind === "quonset" ? "Quonset" : "Viking tunnel";
+    var w = m.widthFt || "", len = m.lengthFt || "";
+    var subject = "Quote request: " + w + " x " + len + " " + kind;
+    var lines = ["Quote request", w + " x " + len + " " + kind, "", "Design:", link || "", ""];
+    (quote && quote.lines || []).forEach(function (row) {
+      lines.push(row.label + ": " + (row.placeholder ? "contact us for exact pricing" : row.text));
     });
+    lines.push("", "Ballpark estimate: " + (quote ? quote.totalText : ""), "Shipping and site work are extra.", "", "Name:", "Phone:", "Land location:");
+    return "mailto:info@vikingshelters.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+  }
+
+  function requestQuote() {
+    var quote = currentQuote();
+    var model = readModel();
+    if (!quote || !model) return;
+    var link = savedLink || fallbackLink();
+    if (!link || link.indexOf("#d=") < 0) {
+      try { link = window.VSB.shareURL(); } catch (e) {}
+    }
+    var href = mailHref(model, quote, link);
+    window.location.href = href;
   }
 
   function remember(link) {
@@ -343,6 +351,7 @@
     loadQuery: loadQuery,
     saveDesign: saveDesign,
     sendQuote: sendQuote,
+    mailHref: mailHref,
     currentQuote: currentQuote,
     readModel: readModel,
     supabaseReady: supabaseReady,

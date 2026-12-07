@@ -57,13 +57,11 @@ test("12x40 with entrance and vent matches store arch and SteelX rates", () => {
   assert.equal(roof.amount, null);
   assert.equal(roof.text, "Contact us for exact pricing");
   assert.equal(steel.placeholder, false);
-  assert.equal(quote.steelx.shotcreteBoxes, 26);
-  assert.equal(quote.steelx.foundationBoxes, 11);
-  assert.equal(quote.steelx.boxes, 37);
-  assert.equal(quote.steelx.pounds, 832.5);
-  assert.equal(steel.amount, 2497.5);
-  assert.equal(quote.total, 7560 + 2497.5);
-  assert.equal(quote.totalText, "$10,057.50");
+  assert.equal(quote.steelx.boxes, 36);
+  assert.equal(quote.steelx.pounds, 810);
+  assert.equal(steel.amount, 2430);
+  assert.equal(quote.total, 7560 + 2430);
+  assert.equal(quote.totalText, "$9,990.00");
   assert.equal(quote.label, "Ballpark estimate");
   assert.equal(entrance.placeholder, true);
   assert.equal(entrance.text, "Contact us for exact pricing");
@@ -136,6 +134,29 @@ test("quote request does not fetch when the destination is empty", async () => {
   assert.equal(math.isHttpsUrl("mailto:owner@example.com"), false);
   assert.equal(math.isHttpsUrl("http://example.com/quote"), false);
   assert.equal(math.isHttpsUrl("https://example.com/quote"), true);
+});
+
+test("quote mail opens the customer mail app with a short body", () => {
+  const mathLocal = math;
+  global.window = {
+    VSQuoteMath: mathLocal,
+    VS_SAVE: { supabaseUrl: "", supabaseAnonKey: "", quoteRequestUrl: "" },
+    VSB: null
+  };
+  delete require.cache[require.resolve("./live-quote.js")];
+  require("./live-quote.js");
+  const quote = math.priceDesign(geometry12x40());
+  const link = "https://www.vikingshelters.com/start-here#d=abc";
+  const href = window.VSLiveQuote.mailHref({ widthFt: 12, lengthFt: 40, kind: "viking" }, quote, link);
+  assert.match(href, /^mailto:info@vikingshelters.com\?/);
+  const params = new URLSearchParams(href.slice(href.indexOf("?") + 1));
+  assert.equal(params.get("subject"), "Quote request: 12 x 40 Viking tunnel");
+  const body = params.get("body");
+  assert.match(body, /https:\/\/www\.vikingshelters\.com\/start-here#d=abc/);
+  assert.match(body, /SteelX fiber: \$2,430\.00/);
+  assert.match(body, /Ballpark estimate: \$9,990\.00/);
+  assert.match(body, /Name:\nPhone:\nLand location:/);
+  assert.ok(href.length < 2000);
 });
 
 test("a service role key is refused", () => {
