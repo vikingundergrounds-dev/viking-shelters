@@ -1,18 +1,4 @@
-/**
- * Unit prices for the shelter builder's ballpark estimate.
- *
- * The only public prices on this estimate are the Viking tunnel arch and
- * SteelX. Each of those names the public page it was read from.
- *
- * Roofing, entrances, the emergency exit, and Quonset kits are not given a
- * dollar amount here. The card asks the customer to contact Viking Shelters
- * for exact pricing. Do not add a public Quonset kit price to this file.
- *
- * Checked against https://www.vikingshelters.com/store and
- * https://www.vikingshelters.com/sitemap.xml on 2026-12-07.
- * Store products that day: Viking tunnel arches, two videos, a video-plus-call,
- * a property call, and the 10-hour consult.
- */
+/* Ballpark rates for the shelter builder. */
 (function (root, factory) {
   var api = factory();
   if (typeof module !== "undefined" && module.exports) module.exports = api;
@@ -21,32 +7,9 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   var PRICES = {
     currency: "USD",
-
-    // Viking tunnel arch. $360.00 each, plus shipping (shipping is not priced here).
-    // Count matches the builder: arches = floor(lengthFt / spacingFt) + 1.
-    // At 2 ft on center a 40 ft run is 21 arches, the count the product page states.
-    // Source: https://www.vikingshelters.com/store/p/hobbit-home-prefab-pipe-kit
-    // Also stated at https://www.vikingshelters.com/faqs
-    // and https://www.vikingshelters.com/underground-hobbit-tunnel-shelter
     vikingArchEach: 360,
-
-    // SteelX twisted steel micro-rebar. List rate $3.00 per pound,
-    // which is $67.50 per 22.5 lb box. Shipping is not included.
-    // Boxes are counted the way the public SteelX calculator prices an order:
-    //   shotcrete boxes = ceil(shotcrete cubic yards)     // 1 box per cubic yard
-    //   foundation boxes = ceil(foundation cubic yards / 2) // 1 box per 2 cubic yards
-    //   pounds billed = boxes × 22.5
-    //   price = pounds × $3.00
-    // Cubic yards come from the 3D builder (shell, entry, exit shaft, foundation).
-    // Source: https://www.vikingshelters.com/steelx-calculator
-    // ("Price: Viking list price $3.00 / lb = $67.50 per 22.5 lb box.")
     steelxPerLb: 3,
-    steelxBoxLb: 22.5,
-
-    // Roofing, Quonset kits, entrance doors, and the emergency exit are not
-    // priced in this estimate. Quantities can still be listed. The customer
-    // is asked to contact Viking Shelters for exact pricing. Do not add a
-    // public price for a Quonset kit.
+    steelxBoxLb: 22.5
   };
 
   var DOORS = [

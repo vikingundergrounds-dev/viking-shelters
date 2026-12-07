@@ -1,15 +1,3 @@
--- Saved shelter designs for the static GitHub Pages builder.
--- Run once in the Supabase SQL editor (free project is enough).
--- The site may use only the anon public key. Do not put the service_role key in the repo.
---
--- What this allows:
---   * create one design by a random id the browser chooses
---   * read that one design back when someone has the id
--- What this refuses:
---   * listing designs
---   * updating or deleting a design
---   * reading the table directly (the table grant is revoked; only the two functions run)
-
 create table if not exists public.designs (
   id uuid primary key,
   body jsonb not null,

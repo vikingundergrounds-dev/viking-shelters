@@ -10,7 +10,7 @@
 
 <p>
   <img src="tools/shelter-builder/screenshots/builder-v1117e-desktop-picker-1125.jpg" width="49%" alt="Pick a Viking tunnel or a Quonset hut">
-  <img src="tools/shelter-builder/screenshots/builder-v1117e-desktop-viking-3d-after-skip-1125.jpg" width="49%" alt="Viking tunnel model on a hillside">
+  <img src="tools/shelter-builder/screenshots/builder-12x40-estimate.png" width="49%" alt="12 by 40 design with a live ballpark estimate">
 </p>
 <p>
   <img src="tools/shelter-builder/screenshots/builder-v1117e-desktop-quonset-3d-after-skip-1125.jpg" width="49%" alt="Quonset hut model">
@@ -19,7 +19,7 @@
 
 | Tool | What it does | Live | Demo |
 | --- | --- | --- | --- |
-| [3D shelter builder](tools/shelter-builder/) | Viking tunnel and Quonset in 3D, plus a quote form | [Start Here](https://www.vikingshelters.com/start-here) | [demo.html](tools/shelter-builder/demo.html) |
+| [3D shelter builder](tools/shelter-builder/) | Design a tunnel or Quonset, save a link, and see a ballpark estimate as you go | [Start Here](https://www.vikingshelters.com/start-here) | [demo.html](tools/shelter-builder/demo.html) |
 | [Start Here](tools/start-here/) | Three steps that route a visitor to the right shelter | [vikingshelters.com/start-here](https://www.vikingshelters.com/start-here) | [demo.html](tools/start-here/demo.html) |
 | [SteelX calculator](tools/steelx-calculator/) | Steel-fiber shotcrete dosing. Boxes, pounds, a rough price | [SteelX calculator](https://www.vikingshelters.com/steelx-calculator) | [index.html](tools/steelx-calculator/index.html) |
 | [Quonset designer](tools/quonset-builder/) | Earlier tunnel designer. Source modules plus a standalone page | [Home](https://www.vikingshelters.com) | [combined.html](tools/quonset-builder/combined.html) |
@@ -37,9 +37,9 @@ Grok Bot designed and wrote these tools with the Viking Shelters team. The 3D la
 
 - Plain HTML, CSS, and JavaScript. No app framework.
 - 3D is Three.js r160, loaded from jsDelivr, with an esm.sh fallback in the shelter builder.
-- Each live tool is one Squarespace Code Block. The embed files are the paste. The demo files are the full pages.
+- Each demo is a single HTML page.
 - Numbers are rough estimates. A licensed engineer reviews and stamps the final design for the site.
-- Quote forms post to a placeholder endpoint, `YOUR_EMAIL@example.com`. The phone on Start Here is `(555) 555-0100`. Neither one delivers a real message from this repo.
+- Quote forms in these demos do not send a message.
 
 ## GitHub Pages
 

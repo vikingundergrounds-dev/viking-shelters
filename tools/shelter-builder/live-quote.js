@@ -1,7 +1,4 @@
-/**
- * Live ballpark estimate and saved-design links for the 3D shelter builder.
- * Loaded by demo.html. The Squarespace paste file is unchanged.
- */
+/* Live ballpark estimate and saved-design links. */
 (function () {
   var math = window.VSQuoteMath;
   if (!math) return;
