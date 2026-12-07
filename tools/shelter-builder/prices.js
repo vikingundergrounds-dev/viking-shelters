@@ -1,16 +1,17 @@
 /**
  * Unit prices for the shelter builder's ballpark estimate.
  *
- * One place for every rate. Each priced line names the public page it was
- * read from. A null price is a placeholder: the public store does not publish
- * that number, so the estimate must not invent one. Placeholders are listed
- * on screen and left out of the total.
+ * The only public prices on this estimate are the Viking tunnel arch and
+ * SteelX. Each of those names the public page it was read from.
+ *
+ * Roofing, entrances, the emergency exit, and Quonset kits are not given a
+ * dollar amount here. The card asks the customer to contact Viking Shelters
+ * for exact pricing. Do not add a public Quonset kit price to this file.
  *
  * Checked against https://www.vikingshelters.com/store and
  * https://www.vikingshelters.com/sitemap.xml on 2026-12-07.
  * Store products that day: Viking tunnel arches, two videos, a video-plus-call,
- * a property call, and the 10-hour consult. No roofing, no SteelX box,
- * and no Quonset kit.
+ * a property call, and the 10-hour consult.
  */
 (function (root, factory) {
   var api = factory();
@@ -42,21 +43,10 @@
     steelxPerLb: 3,
     steelxBoxLb: 22.5,
 
-    // 24 ga high-rib roof panel (Nu-Ray NRM-7000 or the same pattern).
-    // The store does not sell it. The arch product page says roof steel is not
-    // included and is bought locally. Square feet are still counted
-    // (builder shell area = arch perimeter × length).
-    // Source of "not included": https://www.vikingshelters.com/store/p/hobbit-home-prefab-pipe-kit
-    roofingPerSqFt: null,
-
-    // Quonset hut kit. No kit price is published on the store (sitemap check above).
-    // The corrugated arch rows are counted. The kit dollar amount stays empty.
-    quonsetKit: null,
-
-    // Entrance doors and the emergency-exit / vent assembly are not store products.
-    // The builder says to ask for those prices. Leave them empty.
-    entranceEach: null,
-    exitVentEach: null
+    // Roofing, Quonset kits, entrance doors, and the emergency exit are not
+    // priced in this estimate. Quantities can still be listed. The customer
+    // is asked to contact Viking Shelters for exact pricing. Do not add a
+    // public price for a Quonset kit.
   };
 
   var DOORS = [
@@ -106,14 +96,17 @@
     };
   }
 
-  function line(id, label, detail, amount, placeholder) {
+  var ASK = "Contact us for exact pricing";
+
+  function line(id, label, detail, amount, ask) {
+    var contact = !!ask;
     return {
       id: id,
       label: label,
       detail: detail,
-      amount: placeholder ? null : amount,
-      placeholder: !!placeholder,
-      text: placeholder ? "Placeholder" : money(amount)
+      amount: contact ? null : amount,
+      placeholder: contact,
+      text: contact ? ASK : money(amount)
     };
   }
 
@@ -143,7 +136,7 @@
       lines.push(line(
         "roofing",
         "Roofing, 24 ga rib panel",
-        "about " + qty(Math.round(d.roofSqFt || 0)) + " sq ft" + (d.roofPieces ? " · " + d.roofPieces + " pieces" : "") + " · not sold on the store",
+        "about " + qty(Math.round(d.roofSqFt || 0)) + " sq ft" + (d.roofPieces ? " · " + d.roofPieces + " pieces" : ""),
         null,
         true
       ));
@@ -151,7 +144,7 @@
       lines.push(line(
         "quonset-kit",
         "Quonset kit",
-        (d.widthFt || "") + " × " + (d.lengthFt || "") + " ft · about " + (d.arches | 0) + " arch rows · kit price is not on the store",
+        (d.widthFt || "") + " × " + (d.lengthFt || "") + " ft · about " + (d.arches | 0) + " arch rows",
         null,
         true
       ));
@@ -167,7 +160,7 @@
         lines.push(line(
           "entry-roofing",
           "Entry tunnel roofing",
-          "about " + qty(Math.round(d.entry.roofSqFt || 0)) + " sq ft · not sold on the store",
+          "about " + qty(Math.round(d.entry.roofSqFt || 0)) + " sq ft",
           null,
           true
         ));
@@ -189,14 +182,14 @@
     lines.push(line(
       "entrance",
       "Entrance",
-      style + " · " + door + " · no store price",
+      style + " · " + door,
       null,
       true
     ));
     lines.push(line(
       "exit",
       "Emergency exit and vent",
-      d.exitOn ? "Shaft, hatch, and vent pipe · shotcrete is included in SteelX · no separate store price" : "Not in this design",
+      d.exitOn ? "Shaft, hatch, and vent pipe · shotcrete is included in SteelX" : "Not in this design",
       null,
       !!d.exitOn
     ));
@@ -227,10 +220,10 @@
 
   function partListText(quote) {
     var rows = quote.lines.map(function (row) {
-      return row.label + ": " + row.detail + " — " + (row.placeholder ? "placeholder, not in the total" : row.text);
+      return row.label + ": " + row.detail + " — " + row.text;
     });
-    rows.push(quote.label + " (priced items only): " + quote.totalText);
-    rows.push("Placeholders are not included. Shipping, tax, and site work are not included.");
+    rows.push(quote.label + " (arches and SteelX): " + quote.totalText);
+    rows.push("Contact Viking Shelters for exact pricing on roofing, the entrance, the emergency exit, and Quonset kits. Shipping, tax, and site work are not included.");
     return rows.join("\n");
   }
 

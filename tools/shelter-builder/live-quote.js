@@ -71,10 +71,10 @@
 
   function cardHtml(quote) {
     var rows = quote.lines.map(function (row) {
-      var tag = row.placeholder
-        ? '<span class="vsq-tag">Placeholder</span>'
-        : '<b>' + esc(row.text) + "</b>";
-      return '<div class="vsq-row' + (row.placeholder ? " ph" : "") + '"><div><div class="vsq-l">' + esc(row.label) + "</div><div class=\"vsq-d\">" + esc(row.detail) + "</div></div><div class=\"vsq-a\">" + tag + "</div></div>";
+      if (row.placeholder) {
+        return '<div class="vsq-row ph"><div><div class="vsq-l">' + esc(row.label) + '</div><div class="vsq-d">' + esc(row.detail) + '</div><div class="vsq-ask">' + esc(row.text) + "</div></div></div>";
+      }
+      return '<div class="vsq-row"><div><div class="vsq-l">' + esc(row.label) + '</div><div class="vsq-d">' + esc(row.detail) + '</div></div><div class="vsq-a"><b>' + esc(row.text) + "</b></div></div>";
     }).join("");
     var dirty = savedSnap && savedSnap !== snapKey();
     var linkBlock = savedLink
@@ -84,7 +84,7 @@
     return (
       '<p class="vsq-k">Ballpark estimate</p>' +
       '<p class="vsq-total" id="vsq-total">' + esc(quote.totalText) + "</p>" +
-      '<p class="vsq-sub">Priced items only. Placeholders are not in this total. Shipping, tax, and site work are extra. This is not an engineered quote.</p>' +
+      '<p class="vsq-sub">Arches and SteelX only. Contact us for exact pricing on the other items. Shipping, tax, and site work are extra. This is not an engineered quote.</p>' +
       '<div class="vsq-rows">' + rows + "</div>" +
       '<div class="vsq-foot">' +
       '<div class="vsq-acts">' +
@@ -115,12 +115,12 @@
       "#vsb .vsq-sub{margin:8px 0 12px;font-size:12.5px;line-height:1.45;color:#c3c9cf}",
       "#vsb .vsq-rows{display:flex;flex-direction:column;gap:8px;overflow:auto;min-height:0;flex:1 1 auto;padding-right:2px}",
       "#vsb .vsq-row{display:flex;justify-content:space-between;gap:10px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.08)}",
-      "#vsb .vsq-row.ph{opacity:.95}",
+      "#vsb .vsq-row.ph{display:block}",
       "#vsb .vsq-l{font-size:13px;font-weight:800}",
       "#vsb .vsq-d{font-size:12px;line-height:1.35;color:#b7c0c8;margin-top:2px}",
       "#vsb .vsq-a{flex:0 0 auto;text-align:right;font-size:13px;font-weight:700}",
       "#vsb .vsq-a b{font-weight:800;color:#fff}",
-      "#vsb .vsq-tag{display:inline-block;padding:3px 8px;border-radius:999px;border:1px dashed rgba(214,195,174,.7);color:#D6C3AE;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}",
+      "#vsb .vsq-ask{margin-top:3px;color:#D6C3AE;font-size:13px;font-weight:700;line-height:1.35}",
       "#vsb .vsq-foot{flex:0 0 auto}",
       "#vsb .vsq-acts{display:flex;flex-direction:column;gap:8px;margin-top:12px}",
       "#vsb .vsq-save,#vsb .vsq-req{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;border-radius:12px;font:inherit;font-size:15px;font-weight:800;cursor:pointer}",

@@ -55,6 +55,7 @@ test("12x40 with entrance and vent matches store arch and SteelX rates", () => {
   assert.equal(arches.placeholder, false);
   assert.equal(roof.placeholder, true);
   assert.equal(roof.amount, null);
+  assert.equal(roof.text, "Contact us for exact pricing");
   assert.equal(steel.placeholder, false);
   assert.equal(quote.steelx.shotcreteBoxes, 26);
   assert.equal(quote.steelx.foundationBoxes, 11);
@@ -65,7 +66,12 @@ test("12x40 with entrance and vent matches store arch and SteelX rates", () => {
   assert.equal(quote.totalText, "$10,057.50");
   assert.equal(quote.label, "Ballpark estimate");
   assert.equal(entrance.placeholder, true);
+  assert.equal(entrance.text, "Contact us for exact pricing");
+  assert.equal(entrance.amount, null);
   assert.equal(exit.placeholder, true);
+  assert.equal(exit.text, "Contact us for exact pricing");
+  assert.equal(exit.amount, null);
+  assert.doesNotMatch(math.partListText(quote), /Placeholder|price needed|not sold on the store|\$0/i);
   assert.match(entrance.detail, /Curved wing walls/);
   assert.match(entrance.detail, /Steel door, budget/);
   assert.doesNotMatch(math.partListText(quote), /burial|buried|bury|hobbit|% off|discount/i);
@@ -81,7 +87,7 @@ test("a longer tunnel adds arches at the store unit price", () => {
   assert.ok(next.total > base.total);
 });
 
-test("quonset kit stays a placeholder and entry arches use the arch price", () => {
+test("quonset kit has no public price and entry arches use the arch price", () => {
   const quote = math.priceDesign({
     kind: "quonset",
     arches: 21,
@@ -100,7 +106,12 @@ test("quonset kit stays a placeholder and entry arches use the arch price", () =
   const entry = quote.lines.find((r) => r.id === "entry-arches");
   const entryRoof = quote.lines.find((r) => r.id === "entry-roofing");
   assert.equal(kit.placeholder, true);
+  assert.equal(kit.amount, null);
+  assert.equal(kit.text, "Contact us for exact pricing");
+  assert.doesNotMatch(kit.detail + kit.text, /\$/);
   assert.equal(entryRoof.placeholder, true);
+  assert.equal(entryRoof.text, "Contact us for exact pricing");
+  assert.equal(entryRoof.amount, null);
   assert.equal(entry.amount, 7 * 360);
   assert.equal(quote.total, 7 * 360 + quote.steelx.amount);
 });
