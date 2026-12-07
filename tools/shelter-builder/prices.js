@@ -43,9 +43,11 @@
   function steelxBill(shotcreteYd, foundationYd) {
     var sy = Math.max(0, +shotcreteYd || 0);
     var fy = Math.max(0, +foundationYd || 0);
-    var shotcreteBoxes = sy > 0 ? ceilEps(sy) : 0;
-    var foundationBoxes = fy > 0 ? ceilEps(fy / 2) : 0;
-    var boxes = shotcreteBoxes + foundationBoxes;
+    var sl = sy * PRICES.steelxBoxLb;
+    var fl = fy * 11;
+    var boxes = ceilEps((sl + fl) / PRICES.steelxBoxLb);
+    var shotcreteBoxes = Math.min(boxes, ceilEps(sl / PRICES.steelxBoxLb));
+    var foundationBoxes = boxes - shotcreteBoxes;
     var pounds = boxes * PRICES.steelxBoxLb;
     var amount = pounds * PRICES.steelxPerLb;
     return {
@@ -131,6 +133,11 @@
     }
 
     var sx = steelxBill(d.shotcreteYd, d.foundationYd);
+    if (d.boxes != null && isFinite(+d.boxes)) {
+      sx.boxes = Math.max(0, d.boxes | 0);
+      sx.pounds = sx.boxes * PRICES.steelxBoxLb;
+      sx.amount = sx.pounds * PRICES.steelxPerLb;
+    }
     lines.push(line(
       "steelx",
       "SteelX fiber",
